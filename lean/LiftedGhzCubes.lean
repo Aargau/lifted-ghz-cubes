@@ -31,10 +31,19 @@ Formalizes the algebraic, combinatorial, and exact-arithmetic backbone of
      `x0 ∈ {0, 1}` with at most one nonzero step (`1` if `x0 = 0`, `3` if `x0 = 1`),
      together with the endpoint arithmetic identity `2 * ((2^k - 1) + 1) = 2^(k + 1)`.
 
-Note on verification scope: the two underlying 5-variable pure-Shannon `Q7` entropy identities
-(`8/3` and sheared `66/19`) are certified independently by the zero-float Howell-submodule &
-Pontryagin-meet verifier `verifiers/verify_lifted_ghz_cubes.py`. The hand-written definitions `maskSum`, `cubeVal`, `isBoolCube1D`, and `isValidSingleStep`
-correspond to the prose definitions in `paper/lifted_ghz_cubes.tex`.
+5. **All-Non-Endpoint Slice-Plus-Vertex & Moment-Boosting Arithmetic (`Section 5`, v2):**
+   - Exact set-intersection and slice-disjointness identities `{i, i + m} ∩ {m, ..., 2m - 2} = {i + m}`
+     and `(m - 1) ∉ {i, i + m} ∪ {m, ..., 2m - 2}` for `1 ≤ i ≤ m - 2`;
+   - Sheared `k = 8` capacity arithmetic `E_8(S) ≤ M^(33/4)` and one-shot `C_6(S) ≤ M^(4 - 1/400)`;
+   - Cleared-denominator rational algebra for both moment-boosting recurrences:
+     `(p', q') = ((11p + 4)/7, 11q/14)` (from `6J ≤ 11 P_3 + 13 A_3`, giving `ε_3 = 71/11072` and
+     `C_6(S) ≤ M^(44217/11072)`) and `(p', q') = ((8p + 2)/5, 4q/5)` (from elementary `4J ≤ 11h + 2i`).
+
+Note on verification scope: the three underlying 5-variable pure-Shannon `Q7` entropy identities
+(`8/3`, sheared `66/19`, and sheared `33/4`) are certified independently by the zero-float
+Howell-submodule & Pontryagin-meet verifier `verifiers/verify_lifted_ghz_cubes.py`. The hand-written
+definitions `maskSum`, `cubeVal`, `isBoolCube1D`, and `isValidSingleStep` correspond to the prose
+definitions in `paper/lifted_ghz_cubes.tex`.
 -/
 
 namespace LiftedGhzCubes
@@ -528,6 +537,90 @@ public theorem endpoint_bool_cube_matches_trivial (k : Nat) :
     2 * ((2 ^ k - 1) + 1) = 2 ^ (k + 1) := by
   have hpos : 1 ≤ 2 ^ k := Nat.one_le_pow k 2 (by omega)
   rw [Nat.pow_succ]
+  omega
+
+/-! ## Section 5: All-Non-Endpoint Slice-Plus-Vertex & Moment-Boosting Arithmetic (v2) -/
+
+/-- For `m ≥ 2` and `1 ≤ i ≤ m - 2`, intersecting the grouped pair `{i, i + m}` with
+    `T = {m, ..., 2m - 2}` isolates the unique singleton `{i + m}`. -/
+public theorem slice_pair_inter_T_singleton (m i x : Nat) (hi1 : 1 ≤ i) (hi2 : i + 2 ≤ m) :
+    ((x = i ∨ x = i + m) ∧ (m ≤ x ∧ x ≤ 2 * m - 2)) ↔ x = i + m := by
+  omega
+
+/-- For `m ≥ 2` and `1 ≤ i ≤ m - 2`, the slice direction `m - 1` lies outside both
+    `{i, i + m}` and `T = {m, ..., 2m - 2}`, so every vertex of the grouped `(m - 2)`-cube
+    and the extra vertex `w(T)` lie in `S_z` (`z = v_{m-1}`). -/
+public theorem slice_disjoint_from_slice_dir (m i : Nat) (hi1 : 1 ≤ i) (hi2 : i + 2 ≤ m) :
+    (m - 1 ≠ i ∧ m - 1 ≠ i + m) ∧ ¬ (m ≤ m - 1 ∧ m - 1 ≤ 2 * m - 2) := by
+  omega
+
+/-- From the scale-8 sheared `Q7` capacity rows `44 H(U) + 22 H(U + V)` (zero 2-torsion rows),
+    we obtain `4 e8 ≤ 33 m` (`E_8(S) ≤ M^(33/4)`). -/
+public theorem e8_from_sheared_q7_capacity (e8 m hU hUV : Nat)
+    (hcert : 8 * e8 ≤ 44 * hU + 22 * hUV) (hcU : hU ≤ m) (hcUV : hUV ≤ m) :
+    4 * e8 ≤ 33 * m := by
+  omega
+
+/-- One-shot Hölder saving for `d = 6` (`k = 3`) from `ε_2 = 5/19` and `(p, q) = (8, 1/4)`:
+    `(5/19 - 1/4) / (8 - 3 + 5/19) = 1/400`, giving `C_6(S) ≤ M^(4 - 1/400)`. -/
+public theorem holder_step_saving_c6_one_shot :
+    400 * (5 * 4 - 19 * 1) = 4 * (8 * 19 - 3 * 19 + 5) ∧ 4 * 400 - 1 = 1599 := by
+  omega
+
+/-- Cleared-denominator integer algebra of the `6J ≤ 11 P_3 + 13 A_3` moment-boosting step
+    for any rational `p = pNum / pDen ≥ 16/11`, yielding `p' = (11p + 4)/7`, `q' = 11q/14`. -/
+public theorem moment_recurrence_6j_algebra (h qL pNum pDen a i t : Nat)
+    (hp : 16 * pDen ≤ 11 * pNum) (ht : t ≤ 2 * i)
+    (hineq : 14 * pDen * h ≤ 11 * pDen * qL + 11 * pNum * a + 40 * pDen * i + (11 * pNum - 16 * pDen) * t) :
+    14 * pDen * h ≤ 11 * pDen * qL + (22 * pNum + 8 * pDen) * (a + i) := by
+  have h1 : (11 * pNum - 16 * pDen) * t ≤ (11 * pNum - 16 * pDen) * (2 * i) :=
+    Nat.mul_le_mul_left _ ht
+  have h2 : 40 * pDen * i + (11 * pNum - 16 * pDen) * (2 * i) = (22 * pNum + 8 * pDen) * i := by
+    have hmul : (11 * pNum - 16 * pDen) * (2 * i) = 2 * (11 * pNum - 16 * pDen) * i := by
+      rw [← Nat.mul_assoc, Nat.mul_comm (11 * pNum - 16 * pDen) 2]
+    rw [hmul, ← Nat.add_mul]
+    congr 1
+    omega
+  have h3 : 11 * pNum * a ≤ (22 * pNum + 8 * pDen) * a :=
+    Nat.mul_le_mul_right a (by omega)
+  have h4 : (22 * pNum + 8 * pDen) * a + (22 * pNum + 8 * pDen) * i =
+      (22 * pNum + 8 * pDen) * (a + i) := (Nat.mul_add _ a i).symm
+  omega
+
+/-- Exact `j = 1` boosted `d = 6` saving from `(p_0, q_0) = (8, 1/4)`:
+    `(p_1, q_1) = (92/7, 11/56)`, yielding `ε_3 = (5/19 - 11/56) / (92/7 - 3 + 5/19) = 71/11072`
+    and `4 - ε_3 = 44217/11072`. -/
+public theorem moment_step1_c6_44217_11072 :
+    11 * 8 + 4 = 92 ∧ 14 * 4 = 56 ∧
+    11072 * (5 * 56 - 11 * 19) = 71 * (8 * (71 * 19 + 5 * 7)) ∧
+    4 * 11072 - 71 = 44217 := by
+  omega
+
+/-- Elementary 4-term zero-sum elimination: `3 J + H_Z ≤ 10 h` and `J ≤ h + H_Z + 2 i`
+    imply `4 J ≤ 11 h + 2 i`. -/
+public theorem elementary_4j_list_algebra (J h hZ i : Nat)
+    (h1 : 3 * J + hZ ≤ 10 * h) (h2 : J ≤ h + hZ + 2 * i) :
+    4 * J ≤ 11 * h + 2 * i := by
+  omega
+
+/-- Cleared-denominator integer algebra of the elementary `4J ≤ 11h + 2i` moment-boosting step
+    for any rational `p = pNum / pDen ≥ 2`, yielding `p' = (8p + 2)/5`, `q' = 4q/5`. -/
+public theorem moment_recurrence_4j_algebra (h qL pNum pDen a i t : Nat)
+    (hp : 2 * pDen ≤ pNum) (ht : t ≤ 2 * i)
+    (hineq : 5 * pDen * h ≤ 4 * pDen * qL + 4 * pNum * a + 18 * pDen * i + (4 * pNum - 8 * pDen) * t) :
+    5 * pDen * h ≤ 4 * pDen * qL + (8 * pNum + 2 * pDen) * (a + i) := by
+  have h1 : (4 * pNum - 8 * pDen) * t ≤ (4 * pNum - 8 * pDen) * (2 * i) :=
+    Nat.mul_le_mul_left _ ht
+  have h2 : 18 * pDen * i + (4 * pNum - 8 * pDen) * (2 * i) = (8 * pNum + 2 * pDen) * i := by
+    have hmul : (4 * pNum - 8 * pDen) * (2 * i) = 2 * (4 * pNum - 8 * pDen) * i := by
+      rw [← Nat.mul_assoc, Nat.mul_comm (4 * pNum - 8 * pDen) 2]
+    rw [hmul, ← Nat.add_mul]
+    congr 1
+    omega
+  have h3 : 4 * pNum * a ≤ (8 * pNum + 2 * pDen) * a :=
+    Nat.mul_le_mul_right a (by omega)
+  have h4 : (8 * pNum + 2 * pDen) * a + (8 * pNum + 2 * pDen) * i =
+      (8 * pNum + 2 * pDen) * (a + i) := (Nat.mul_add _ a i).symm
   omega
 
 end LiftedGhzCubes
