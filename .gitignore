@@ -1,4 +1,5 @@
 lean/.lake/
+lean/lake-manifest.json
 paper/*.aux
 paper/*.log
 paper/*.out

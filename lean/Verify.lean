@@ -63,3 +63,27 @@ and zero non-standard axioms.
 
 /-- info: 'LiftedGhzCubes.endpoint_bool_cube_matches_trivial' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms LiftedGhzCubes.endpoint_bool_cube_matches_trivial
+
+/-- info: 'LiftedGhzCubes.slice_pair_inter_T_singleton' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms LiftedGhzCubes.slice_pair_inter_T_singleton
+
+/-- info: 'LiftedGhzCubes.slice_disjoint_from_slice_dir' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms LiftedGhzCubes.slice_disjoint_from_slice_dir
+
+/-- info: 'LiftedGhzCubes.e8_from_sheared_q7_capacity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms LiftedGhzCubes.e8_from_sheared_q7_capacity
+
+/-- info: 'LiftedGhzCubes.holder_step_saving_c6_one_shot' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms LiftedGhzCubes.holder_step_saving_c6_one_shot
+
+/-- info: 'LiftedGhzCubes.moment_recurrence_6j_algebra' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms LiftedGhzCubes.moment_recurrence_6j_algebra
+
+/-- info: 'LiftedGhzCubes.moment_step1_c6_44217_11072' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms LiftedGhzCubes.moment_step1_c6_44217_11072
+
+/-- info: 'LiftedGhzCubes.elementary_4j_list_algebra' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms LiftedGhzCubes.elementary_4j_list_algebra
+
+/-- info: 'LiftedGhzCubes.moment_recurrence_4j_algebra' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms LiftedGhzCubes.moment_recurrence_4j_algebra

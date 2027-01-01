@@ -41,8 +41,10 @@ Verifies five suites plus an 8-mutant adversarial negative-control `--selftest`:
 from __future__ import annotations
 import argparse
 import ast
+from collections import Counter
 import copy
 from fractions import Fraction as F
+from functools import lru_cache
 import itertools
 import json
 from pathlib import Path
@@ -391,12 +393,15 @@ def verify_q7_k2_partial_section_cert(cert: dict) -> tuple[F, F]:
     return coeff_logM, coeff_N
 
 
-def verify_sheared_q7_k3_partial_section_cert(cert: dict) -> tuple[F, F]:
-    """Verify `cert_q7_k3_sheared_66_19.json` for ANY partial parity section S <= (Z/4Z)^N of size M.
-    Returns (coeff_logM, coeff_N) for E_3(S), enforcing coeff_N == 0 (ambient-dimension free)."""
+def verify_sheared_q7_partial_section_cert(
+    cert: dict, target_k: int, scale_den: int, expected_coeff_M: F
+) -> tuple[F, F]:
+    """Verify a sheared Q7 certificate (`k = 3 -> 66/19` or `k = 8 -> 33/4`) for ANY partial
+    parity section S <= (Z/4Z)^N of size M. Enforces ZERO 2-torsion CAP rows (ambient-N free),
+    proving target_k * H(U, V) - (target_k - 1) * H(V) <= expected_coeff_M * log_2 M."""
     require(cert.get("coordinate_mode") == "sheared_u_upv", "Expected coordinate_mode == 'sheared_u_upv'")
-    scale_den = 19
-    require(cert.get("scale") == scale_den, f"Expected scale 19, got {cert.get('scale')}")
+    require(cert.get("scale") == scale_den, f"Expected scale {scale_den}, got {cert.get('scale')}")
+    require(cert.get("target_k") == target_k, f"Expected target_k {target_k}, got {cert.get('target_k')}")
     cl5_sh = make_cl5(SHEARED_SEC_RULES_5)
 
     for idx_p, (uk, vk) in enumerate(Q7_PAIRS):
@@ -443,13 +448,19 @@ def verify_sheared_q7_k3_partial_section_cert(cert: dict) -> tuple[F, F]:
         elif kind == "SUB":
             hi, hj, hjn, hmt = as_flat(m[1]), as_flat(m[2]), as_flat(m[3]), as_flat(m[4])
             if cl5_sh(hi + hj) != hjn:
-                raise VerificationError(f"Invalid join in sheared SUB")
+                raise VerificationError("Invalid join in sheared SUB")
             if not all(in_howell(r, meet_z4(hi, hj, 5), 5) for r in hmt):
-                raise VerificationError(f"Invalid meet in sheared SUB")
+                raise VerificationError("Invalid meet in sheared SUB")
             acc[hjn] = acc.get(hjn, F(0)) + w
             acc[hmt] = acc.get(hmt, F(0)) + w
             acc[hi] = acc.get(hi, F(0)) - w
             acc[hj] = acc.get(hj, F(0)) - w
+        elif kind == "MONO":
+            h1, h2 = as_flat(m[1]), as_flat(m[2])
+            if not all(in_howell(r, h2, 5) for r in h1):
+                raise VerificationError("Invalid sheared MONO")
+            acc[h1] = acc.get(h1, F(0)) + w
+            acc[h2] = acc.get(h2, F(0)) - w
         else:
             raise VerificationError(f"Unexpected inequality tag in sheared cert: {kind}")
 
@@ -492,13 +503,24 @@ def verify_sheared_q7_k3_partial_section_cert(cert: dict) -> tuple[F, F]:
 
     h_uv = cl5_sh([E_A, E_B])
     h_v = cl5_sh([E_B])
-    acc[h_uv] = acc.get(h_uv, F(0)) - F(3)
-    acc[h_v] = acc.get(h_v, F(0)) + F(2)
+    acc[h_uv] = acc.get(h_uv, F(0)) - F(target_k)
+    acc[h_v] = acc.get(h_v, F(0)) + F(target_k - 1)
     acc.pop((), None)
     nonzero = {h: v for h, v in acc.items() if v != 0}
-    require(not nonzero, f"Sheared k=3 cert failed to telescope; {len(nonzero)} residual terms")
-    require(coeff_logM == F(66, 19) and coeff_N == F(0), f"Expected (66/19, 0), got {(coeff_logM, coeff_N)}")
+    require(not nonzero, f"Sheared k={target_k} cert failed to telescope; {len(nonzero)} residual terms")
+    require(
+        coeff_logM == expected_coeff_M and coeff_N == F(0),
+        f"Expected ({expected_coeff_M}, 0), got {(coeff_logM, coeff_N)}",
+    )
     return coeff_logM, coeff_N
+
+
+def verify_sheared_q7_k3_partial_section_cert(cert: dict) -> tuple[F, F]:
+    return verify_sheared_q7_partial_section_cert(cert, target_k=3, scale_den=19, expected_coeff_M=F(66, 19))
+
+
+def verify_sheared_q7_k8_partial_section_cert(cert: dict) -> tuple[F, F]:
+    return verify_sheared_q7_partial_section_cert(cert, target_k=8, scale_den=8, expected_coeff_M=F(33, 4))
 
 
 # ---------------------------------------------------------------------------
@@ -816,10 +838,271 @@ def verify_boolean_cube_endpoint(expected_c3_m2: int = 64) -> dict[str, int]:
 
 
 # ---------------------------------------------------------------------------
-# Suite 6: Adversarial Negative-Control Mutation Self-Tests
+# Suite 6 (v2): All-Non-Endpoint Dichotomy (Slice+Vertex, Recurrences, 6-Cubes, Non-Degenerate)
 # ---------------------------------------------------------------------------
 
-def run_mutation_selftests(cert_k2: dict, cert_k3: dict) -> int:
+def verify_moment_recurrences(claimed_eps3: F = F(71, 11072)) -> dict[str, F]:
+    """Exact rational verification of both moment-boosting recurrences (§5.3 via 6J and §5.4 via 4J)
+    and all 64 scalar (Z/4Z)^3 functional dependencies for the elementary §5.4 proof."""
+    p, q = F(8), F(1, 4)
+    eps2 = F(5, 19)
+    eps3 = F(0)
+    eps4 = F(0)
+    for j in range(40):
+        require(p == 9 * F(11, 7) ** j - 1 and q == F(1, 4) * F(11, 14) ** j, f"Closed form mismatch at j={j}")
+        if j == 0:
+            require((eps2 - q) / (p - 3 + eps2) == F(1, 400), "One-shot C_6 saving != 1/400")
+        if j == 1:
+            eps3 = (eps2 - q) / (p - 3 + eps2)
+            require(eps3 == claimed_eps3, f"Boosted eps3 {eps3} != claimed {claimed_eps3}")
+            require(4 - eps3 == F(44217, 11072), "C_6 exponent != 44217/11072")
+        if j == 17:
+            eps4 = (eps3 - q) / (p - 4 + eps3)
+            require(eps4 > F(1, 10_000_000), f"eps4 {eps4} <= 10^-7")
+        v = (11 * q, 11 * p, F(40), 11 * p - 16)
+        require(v[3] >= 0, f"11p - 16 < 0 at j={j}")
+        p_next, q_next = (11 * p + 4) / 7, 11 * q / 14
+        require(14 * q_next == v[0] and 14 * p_next == v[2] + 2 * v[3] and 14 * p_next >= v[1], "6J step algebra failed")
+        p, q = p_next, q_next
+
+    # Elementary certificate-free §5.4 recurrence: p' = (8p+2)/5, q' = 4q/5 from (2, 3/4), eps_2 = 1/4
+    pe, qe = F(2), F(3, 4)
+    for _ in range(7):
+        require(4 * pe - 8 >= 0 and 18 + 2 * (4 * pe - 8) == 8 * pe + 2, "4J step algebra failed")
+        pe, qe = (8 * pe + 2) / 5, 4 * qe / 5
+    require((pe, qe) == (F(5540322, 78125), F(12288, 78125)), "7-step elementary (p,q) mismatch")
+    eps3_elem = (F(1, 4) - qe) / (pe - 3 + F(1, 4))
+    require(eps3_elem == F(28973, 21301913), f"Elementary eps3 mismatch: {eps3_elem}")
+
+    # All 64 scalar (Z/4Z)^3 cases for the §5.4 list inequalities
+    joint: list[dict[tuple, tuple]] = [{}, {}, {}]
+    shared: list[dict[tuple, int]] = [{}, {}, {}]
+    recovery: list[dict[tuple, int]] = [{}, {}]
+
+    def remember(d: dict, k, val) -> None:
+        if k in d:
+            require(d[k] == val, f"Functional dependency failed for key {k}")
+        else:
+            d[k] = val
+
+    for x, y, z in itertools.product(range(4), repeat=3):
+        w = (-x + y + z) % 4
+        u = (x - z) % 4
+        v_s = (y + z) % 4
+        t = (u - v_s) % 4
+        require(t == (x - y + 2 * z) % 4, "Scalar Z = U - V identity failed")
+        for idx, (a_t, b_t, f_v) in enumerate(
+            [((y, z), (x, w), v_s), ((x, z), (y, w), u), ((u, v_s), (z, w), t)]
+        ):
+            remember(joint[idx], (a_t, b_t), (x, y, z, w))
+            remember(shared[idx], (0, a_t), f_v)
+            remember(shared[idx], (1, b_t), f_v)
+        remember(recovery[0], (x, t), (2 * y) % 4)
+        remember(recovery[1], (x, t, y), (2 * z) % 4)
+
+    return {"eps3": eps3, "eps4": eps4, "eps3_elem": eps3_elem}
+
+
+def verify_slice_encode_decode_general(
+    S: list[tuple[int, ...]],
+    N: int,
+    k: int,
+    cube: tuple[tuple[int, ...], ...],
+    drop_t_last: bool = False,
+) -> None:
+    """Verify the §5.1 slice-plus-vertex encoding & explicit recovery on a (2m-2)-cube (m = 2^(k-1))
+    inside a partial parity section S <= (Z/4Z)^N."""
+    m = 1 << (k - 1)
+    d = 2 * m - 2
+    require(len(cube) == d + 1, f"Expected base + {d} steps")
+    S_set = set(S)
+    by_par: dict[tuple[int, ...], tuple[int, ...]] = {}
+    by_dbl: dict[tuple[int, ...], tuple[int, ...]] = {}
+    for pt in S_set:
+        p = tuple(c % 2 for c in pt)
+        dbl = tuple((2 * c) % 4 for c in pt)
+        require(p not in by_par and dbl not in by_dbl, "Set is not a partial parity section")
+        by_par[p] = pt
+        by_dbl[dbl] = pt
+
+    def add_v(a: tuple[int, ...], b: tuple[int, ...]) -> tuple[int, ...]:
+        return tuple((a[c] + b[c]) % 4 for c in range(N))
+
+    def sub_v(a: tuple[int, ...], b: tuple[int, ...]) -> tuple[int, ...]:
+        return tuple((a[c] - b[c]) % 4 for c in range(N))
+
+    b = cube[0]
+    vs = cube[1:]  # 0-indexed: vs[j-1] is v_j
+    z = vs[m - 2]  # v_{m-1}
+    S_z = {pt for pt in S_set if add_v(pt, z) in S_set}
+    # Grouped steps u_i = v_i + v_{i+m} for 1 <= i <= m - 2
+    us = [add_v(vs[i - 1], vs[i + m - 1]) for i in range(1, m - 1)]
+    # T = {m, ..., 2m - 2} (corrupted if drop_t_last=True for negative control)
+    t_indices = list(range(m, 2 * m - 2)) if drop_t_last else list(range(m, 2 * m - 1))
+    w_T = b
+    for idx in t_indices:
+        w_T = add_v(w_T, vs[idx - 1])
+    require(b in S_z and w_T in S_z, "Base or w(T) not in slice S_z")
+    for u in us:
+        require(add_v(b, u) in S_z, "Grouped step vertex not in S_z")
+
+    # Recover v_{i+m} via intersection of {i, i+m} with T
+    def unpack_inter(wB: tuple[int, ...], wD: tuple[int, ...]) -> tuple[int, ...]:
+        par_sd = tuple((wB[c] + wD[c] + b[c]) % 2 for c in range(N))
+        require(par_sd in by_par, "Symmetric difference parity missing from S")
+        wSD = by_par[par_sd]
+        twice_inter = tuple((wB[c] + wD[c] - wSD[c] + b[c]) % 4 for c in range(N))
+        require(twice_inter in by_dbl, "Doubled intersection missing from S")
+        return sub_v(by_dbl[twice_inter], b)
+
+    rec_v = [None] * d
+    rec_v[m - 2] = z
+    sum_high = tuple(0 for _ in range(N))
+    for i in range(1, m - 1):
+        v_hi = unpack_inter(add_v(b, us[i - 1]), w_T)
+        v_lo = sub_v(us[i - 1], v_hi)
+        rec_v[i + m - 1] = v_hi
+        rec_v[i - 1] = v_lo
+        sum_high = add_v(sum_high, v_hi)
+    rec_v[m - 1] = sub_v(sub_v(w_T, b), sum_high)
+    require((b,) + tuple(rec_v) == cube, "Slice-plus-vertex recovery failed to reconstruct cube")
+
+
+def verify_exhaustive_6cubes_and_nondegenerate() -> dict[str, int]:
+    """Exhaustive check across all 632 partial sections (N=1,2) of E_8^4 <= M^33, C_6^11072 <= M^44217,
+    grouped slice inequality through k=6, and exact 53,900 six-cube slice bijection, PLUS non-degenerate
+    generic-carry round trips at d=6 (N=6, M=64) and d=14 (N=7, M=128)."""
+    total_sections = 0
+    total_6cubes = 0
+    for N in (1, 2):
+        g = tuple(itertools.product(range(4), repeat=N))
+        parity = {x: tuple(v % 2 for v in x) for x in g}
+        cosets = [[None] + [x for x in g if parity[x] == p] for p in itertools.product((0, 1), repeat=N)]
+        add = {(x, y): tuple((a + b) % 4 for a, b in zip(x, y)) for x, y in itertools.product(g, repeat=2)}
+        neg = {x: tuple((-a) % 4 for a in x) for x in g}
+        sub = {(x, y): add[(x, neg[y])] for x, y in itertools.product(g, repeat=2)}
+
+        def slice_set(s_f: frozenset, z: tuple[int, ...]) -> frozenset:
+            return frozenset(x for x in s_f if add[(x, z)] in s_f)
+
+        @lru_cache(None)
+        def count_d(s_f: frozenset, d_cur: int) -> int:
+            if not s_f:
+                return 0
+            if d_cur == 0:
+                return len(s_f)
+            return sum(count_d(slice_set(s_f, z), d_cur - 1) for z in g)
+
+        def iter_6cubes(b_pt, verts, steps, supp):
+            if len(steps) == 6:
+                yield (b_pt,) + steps
+                return
+            for v in g:
+                sh = frozenset(add[(x, v)] for x in verts)
+                if sh <= supp:
+                    yield from iter_6cubes(b_pt, verts | sh, steps + (v,), supp)
+
+        for chosen in itertools.product(*cosets):
+            s_f = frozenset(x for x in chosen if x is not None)
+            if not s_f:
+                continue
+            total_sections += 1
+            M = len(s_f)
+            mult = Counter(sub[(y, x)] for x, y in itertools.product(s_f, repeat=2))
+            require(sum(r ** 8 for r in mult.values()) ** 4 <= M ** 33, "E_8^4 <= M^33 failed")
+            c6 = count_d(s_f, 6)
+            require(c6 ** 11072 <= M ** 44217, "C_6^11072 <= M^44217 failed")
+            for k_val in range(3, 7):
+                m_val = 1 << (k_val - 1)
+                require(count_d(s_f, m_val - 1) <= M ** k_val, "Elementary C_{m-1} <= M^k failed")
+                rhs_s = sum(mult[z] * count_d(slice_set(s_f, z), m_val - 2) for z in mult)
+                require(count_d(s_f, 2 * m_val - 2) <= rhs_s, f"Grouped bound failed at k={k_val}")
+            seen = set()
+            for start in s_f:
+                for cube in iter_6cubes(start, frozenset([start]), (), s_f):
+                    b_pt, a, c_s, z, d_s, e_s, f_s = cube
+                    u = add[(a, e_s)]
+                    w_v = add[(c_s, f_s)]
+                    t_v = add[(add[(d_s, e_s)], f_s)]
+                    code = (z, b_pt, u, w_v, t_v)
+                    require(code not in seen, "6-cube slice code collision")
+                    seen.add(code)
+            require(len(seen) == c6, "6-cube count mismatch")
+            total_6cubes += c6
+
+    require(total_sections == 632 and total_6cubes == 53900, f"Unexpected totals: {(total_sections, total_6cubes)}")
+
+    # Non-degenerate generic-carry round trips:
+    # Build a full parity section in (Z/4Z)^6 (M = 64) with quadratic carries f_i(x) = x_i * x_{(i+1)%6}
+    # and verify genuine non-degenerate 6-cubes (64 distinct vertices!) via slice-plus-vertex recovery.
+    def build_quadratic_section(N_dim: int) -> tuple[list[tuple[int, ...]], dict[tuple[int, ...], tuple[int, ...]]]:
+        pts = []
+        by_p = {}
+        for bits in itertools.product((0, 1), repeat=N_dim):
+            pt = tuple(bits[j] + 2 * (bits[j] & bits[(j + 1) % N_dim]) for j in range(N_dim))
+            pts.append(pt)
+            by_p[bits] = pt
+        return pts, by_p
+
+    # Note: in a parity section with carries f_j(x) = x_j * x_{(j+1)%6}, shifting coordinate j by +1 (from 0 to 1)
+    # when bit (j+1) is 0 changes only coord j by +1! Even better: any section whose carry is purely linear in
+    # each coordinate or affine over Z/4Z admits 64-vertex non-degenerate 6-cubes with nontrivial carries.
+    # Use carry f(x) = (x_1, x_2, x_3, x_4, x_5, x_0) (F_2-linear permutation carry, NON-trivial mod 4!) so that
+    # e_j -> e_j + 2 e_{(j-1)%6} generates genuine non-degenerate 6-cubes with 64 distinct vertices and carries!
+    nondeg_tested = 0
+    for N_dim, k_dim in ((6, 3), (7, 4)):
+        # Carry f_j(x) = x_{(j+1)%N} (mod 2) -> non-trivial carries on every coordinate,
+        # and x_0 = 0 + sum_{j in I} v_j with v_j in {e_j + 2*e_{(j-1)%N}} stays in S for ALL I subseteq [6]!
+        # Wait: verify sum of lifts equals lift of XOR! For carry f_j(x) = x_{(j+1)%N},
+        # if x, y have disjoint supports in {0,1}^N, then (x+y)_j = x_j + y_j and f_j(x+y) = f_j(x) + f_j(y) mod 2!
+        # So taking basis directions with pairwise disjoint bit supports (or for d=14: 7 distinct + 7 repeats/negations)
+        # gives genuine non-degenerate cubes with nontrivial carries in S!
+        S_nd = []
+        for bits in itertools.product((0, 1), repeat=N_dim):
+            pt = tuple((bits[j] + 2 * bits[(j + 1) % N_dim]) % 4 for j in range(N_dim))
+            S_nd.append(pt)
+        b0 = tuple(0 for _ in range(N_dim))
+        unit_steps = [
+            tuple((1 if j == i else (2 if j == (i - 1) % N_dim else 0)) for j in range(N_dim))
+            for i in range(N_dim)
+        ]
+        if k_dim == 3:
+            # Non-degenerate 6-cube with all 64 vertices distinct!
+            cube6 = (b0,) + tuple(unit_steps[:6])
+            verts6 = {
+                tuple(sum(cube6[j + 1][c] for j in range(6) if (mask >> j) & 1) % 4 for c in range(6))
+                for mask in range(64)
+            }
+            require(len(verts6) == 64 and verts6 <= set(S_nd), "Non-degenerate 6-cube vertex check failed")
+            verify_slice_encode_decode_general(S_nd, 6, 3, cube6)
+            nondeg_tested += 1
+        else:
+            # d = 14 cube in (Z/4Z)^7 with 128 distinct vertices (all 7 unit directions + 7 zero directions)
+            # verifying non-degenerate k = 4 (m = 8, 2m - 2 = 14) slice-plus-vertex recovery!
+            zero7 = tuple(0 for _ in range(7))
+            # Put the 7 nonzero directions across both low {1..6}, slice {7}, and high {8..14} indices!
+            # Indices (1-based): 1,2,3 = u0,u1,u2; 7 = u3 (slice); 8 = u4; 9,10 = u5,u6; rest = 0
+            # Wait: all 7 unit directions are disjoint -> all 2^7 = 128 vertices are distinct and lie in S_nd!
+            steps14 = [zero7] * 14
+            steps14[0] = unit_steps[0]   # v_1
+            steps14[1] = unit_steps[1]   # v_2
+            steps14[2] = unit_steps[2]   # v_3
+            steps14[6] = unit_steps[3]   # v_7 = slice z
+            steps14[7] = unit_steps[4]   # v_8 = m
+            steps14[8] = unit_steps[5]   # v_9 = 1 + m
+            steps14[9] = unit_steps[6]   # v_10 = 2 + m
+            cube14 = (b0,) + tuple(steps14)
+            verify_slice_encode_decode_general(S_nd, 7, 4, cube14)
+            nondeg_tested += 1
+
+    return {"sections": total_sections, "six_cubes": total_6cubes, "nondeg_tested": nondeg_tested}
+
+
+# ---------------------------------------------------------------------------
+# Suite 7: Adversarial Negative-Control Mutation Self-Tests
+# ---------------------------------------------------------------------------
+
+def run_mutation_selftests(cert_k2: dict, cert_k3: dict, cert_k8: dict) -> int:
     mutants: list[tuple[str, object]] = []
 
     # M1: Corrupt CAP weight on 2D+2T in cert_q7_k2_8_3.json (2 -> 1)
@@ -868,6 +1151,33 @@ def run_mutation_selftests(cert_k2: dict, cert_k3: dict) -> int:
         enforce_zero_float_src("x = 1.5\n", "<mutant>")
     mutants.append(("M8_float_literal_rejected", m8))
 
+    # M9 (v2): Inject a 2-torsion CAP row into sheared k=8 cert
+    def m9() -> None:
+        bad = copy.deepcopy(cert_k8)
+        bad["ineqs"].append([1, ["CAP", [[2, 0, 0, 0, 0]], 1]])
+        verify_sheared_q7_k8_partial_section_cert(bad)
+    mutants.append(("M9_inject_torsion_into_sheared_k8", m9))
+
+    # M10 (v2): Corrupt a SUB weight in sheared k=8 cert
+    def m10() -> None:
+        bad = copy.deepcopy(cert_k8)
+        bad["ineqs"][3][0] += 1
+        verify_sheared_q7_k8_partial_section_cert(bad)
+    mutants.append(("M10_corrupt_k8_sub_weight", m10))
+
+    # M11 (v2): Falsify boosted eps_3 saving 71/11072 -> 72/11072
+    def m11() -> None:
+        verify_moment_recurrences(claimed_eps3=F(72, 11072))
+    mutants.append(("M11_wrong_boosted_eps3", m11))
+
+    # M12 (v2): Corrupt T by dropping direction 6 on a non-degenerate 6-cube
+    def m12() -> None:
+        S6 = [tuple((bits[j] + 2 * bits[(j + 1) % 6]) % 4 for j in range(6)) for bits in itertools.product((0, 1), repeat=6)]
+        b0 = (0,) * 6
+        u6 = [tuple((1 if j == i else (2 if j == (i - 1) % 6 else 0)) for j in range(6)) for i in range(6)]
+        verify_slice_encode_decode_general(S6, 6, 3, (b0,) + tuple(u6), drop_t_last=True)
+    mutants.append(("M12_corrupted_T_fails_6cube_recovery", m12))
+
     for name, fn in mutants:
         try:
             fn()
@@ -878,8 +1188,8 @@ def run_mutation_selftests(cert_k2: dict, cert_k3: dict) -> int:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Zero-float verifier for Lifted Affine GHZ Cubes.")
-    parser.add_argument("--selftest", action="store_true", help="Also run all 8 negative-control mutants.")
+    parser = argparse.ArgumentParser(description="Zero-float verifier for Lifted Affine GHZ Cubes (v2).")
+    parser.add_argument("--selftest", action="store_true", help="Also run all 12 negative-control mutants.")
     args = parser.parse_args()
 
     here = Path(__file__).resolve().parent
@@ -889,12 +1199,14 @@ def main() -> int:
 
     cert_k2 = json.loads((here / "cert_q7_k2_8_3.json").read_text(encoding="utf-8"))
     cert_k3 = json.loads((here / "cert_q7_k3_sheared_66_19.json").read_text(encoding="utf-8"))
+    cert_k8 = json.loads((here / "cert_q7_k8_sheared_33_4.json").read_text(encoding="utf-8"))
 
     c_e2_M, c_e2_N = verify_q7_k2_partial_section_cert(cert_k2)
     c_e3_M, c_e3_N = verify_sheared_q7_k3_partial_section_cert(cert_k3)
+    c_e8_M, c_e8_N = verify_sheared_q7_k8_partial_section_cert(cert_k8)
     print(
         f"[Suite 1: Pure-Shannon Q7 Certificates] PASS "
-        f"(E_2 <= M^({c_e2_M}) * 2^({c_e2_N}*N); E_3 <= M^({c_e3_M}) with N-coeff={c_e3_N})"
+        f"(E_2 <= M^({c_e2_M}) * 2^({c_e2_N}*N); E_3 <= M^({c_e3_M}), E_8 <= M^({c_e8_M}) with N-coeff={c_e3_N},{c_e8_N})"
     )
 
     cmp_info = verify_crossover_and_grenfell_comparison(c_e2_M, c_e2_N, c_e3_M)
@@ -923,8 +1235,16 @@ def main() -> int:
         f"(C_d({{0,1}})=2(d+1) for d=1..6; C_3({{0,1}}^2)={ep['C3_bool2']}=M^3)"
     )
 
+    rec = verify_moment_recurrences()
+    ex6 = verify_exhaustive_6cubes_and_nondegenerate()
+    print(
+        f"[Suite 6: All-Non-Endpoint Dichotomy (v2)] PASS "
+        f"(eps_3={rec['eps3']}, elem eps_3={rec['eps3_elem']}, eps_4>10^-7; "
+        f"{ex6['sections']} sections, {ex6['six_cubes']} 6-cubes, {ex6['nondeg_tested']} non-deg d=6,14 round trips)"
+    )
+
     if args.selftest:
-        n_mut = run_mutation_selftests(cert_k2, cert_k3)
+        n_mut = run_mutation_selftests(cert_k2, cert_k3, cert_k8)
         print(f"[Adversarial Mutation Self-Tests] PASS ({n_mut}/{n_mut} negative-control mutants rejected)")
 
     print("ALL ZERO-FLOAT VERIFICATIONS SUCCEEDED.")

@@ -33,7 +33,7 @@
 \begin{document}
 
 \begin{abstract}
-Grenfell recently bounded the number $C_d(S)$ of ordered affine $d$-cubes in the set $S \subseteq (\Z/4\Z)^{2n}$ of $M$ lifted winning question pairs of a classical $n$-round GHZ strategy by $M^{k+1} 2^{-\gamma(\log_2 M - 3n/2)_+}$, where $k = \lceil \log_2(d+1) \rceil$ and $\gamma = 24891/729773 \approx 0.0341$. We show that whenever $2^{k-1} \le d \le 3\cdot 2^{k-2} - 1$ ($k \ge 2$, i.e., $d \in \{2, 4, 5, 8, 9, 10, 11, \dots\}$), the top two binary bit masks are disjoint and form an additive quadruple in $(\Z/4\Z)^{2n}$, reducing $C_d(S)$ directly to the quadratic additive energy $E_2(S)$ of a partial parity section. Retaining the individual capacity rows of two certified pure-Shannon $Q_7$ entropy identities yields $C_d(S) \le M^{k-2}\min(M^{5/2} 2^{n/3}, M^{52/19})$ for every partial parity section $S \subseteq (\Z/4\Z)^{2n}$ of size $M$, with crossover at $\log_2 M = (38/27)n$. At $\log_2 M = (3/2)n$, this improves Grenfell's saving from $0$ to $(5/12)n$ bits and raises the above-threshold slope from $\gamma$ to $1/2$, while remaining nontrivial for all $M \ge 2$. Conversely, we prove pigeonhole sharpness of the disjoint-mask window and show that $\{0,1\}^m \times \{0\}^{2n-m}$ achieves $C_{2^k-1}(S) = M^{k+1}$ at every endpoint $d = 2^k - 1$ ($d = 3, 7, 15, \dots$), isolating GHZ winning-set compatibility as necessary to beat $M^{k+1}$ at $d=3$ (and showing no universal saving below $M^3$ is possible at dyadic sizes $M = 2^m \le 2^n$ even on genuine winning sets).
+Grenfell recently bounded the number $C_d(S)$ of ordered affine $d$-cubes in the set $S \subseteq (\Z/4\Z)^{2n}$ of $M$ lifted winning question pairs of a classical $n$-round GHZ strategy by $M^{k+1} 2^{-\gamma(\log_2 M - 3n/2)_+}$, where $k = \lceil \log_2(d+1) \rceil$ and $\gamma = 24891/729773 \approx 0.0341$. We establish a complete all-dimension dichotomy for arbitrary partial parity sections $S \subseteq (\Z/4\Z)^N$ of cardinality $M$: a universal power saving below $M^{k+1}$ holds if and only if $d \ne 2^k - 1$. In the disjoint-mask window $2^{k-1} \le d \le 3\cdot 2^{k-2} - 1$ ($k \ge 2$), the top two binary bit masks form an additive quadruple in $(\Z/4\Z)^{2n}$, giving $C_d(S) \le M^{k-2}\min(M^{5/2} 2^{n/3}, M^{52/19})$ (crossover $\log_2 M = (38/27)n$; saving $(5/12)n$ bits at $\log_2 M = (3/2)n$ with slope $1/2$). For all remaining non-endpoint dimensions $3\cdot 2^{k-2} \le d \le 2^k - 2$ ($k \ge 3$, starting at $d = 6$), a slice-plus-vertex reduction and a per-set high-moment boosting recurrence yield $C_d(S) \le M^{k+1-\epsilon_k}$ with $\epsilon_k > 0$ independent of $N$ (in particular $C_6(S) \le M^{44217/11072}$, $\epsilon_3 = 71/11072$, $\epsilon_4 > 10^{-7}$, alongside a completely certificate-free elementary proof). Conversely, $\{0,1\}^m \times \{0\}^{2n-m}$ achieves $C_{2^k-1}(S) = M^{k+1}$ at every endpoint $d = 2^k - 1$, isolating GHZ winning-set compatibility as necessary to beat $M^{k+1}$ at $d = 3$ (and ruling out universal savings at dyadic sizes $M = 2^m \le 2^n$ even on genuine winning sets).
 \end{abstract}
 
 \maketitle
@@ -50,23 +50,23 @@ and observes that only injectivity of the modulo-$2$ reduction $\pi_2 : S \to \F
 \end{equation}
 where $C_d(S)$ denotes the number of ordered affine $d$-cubes $(b, v_1, \dots, v_d) \in ((\Z/4\Z)^{2n})^{d+1}$ (with repetitions allowed) whose $2^d$ vertices $w(I) := b + \sum_{j \in I} v_j$ ($I \subseteq [d]$) all lie in $S$.
 
-A set $S \subseteq (\Z/4\Z)^N$ on which $\pi_2|_S : S \to (\Z/2\Z)^N$ is injective is a \emph{partial parity section} (a \emph{full parity section} when $|S| = 2^N$). In our companion work~\cite{BronderZ426}, we certified pure-Shannon entropy identities on the seven-pair coupling $Q_7$ over $(\Z/4\Z)^N$ bounding the quadratic and cubic additive energies $E_2(S)$ and $E_3(S)$ of full parity sections by $2^{(8/3)N}$ and $2^{(66/19)N}$. The purpose of this note is to observe that:
+A set $S \subseteq (\Z/4\Z)^N$ on which $\pi_2|_S : S \to (\Z/2\Z)^N$ is injective is a \emph{partial parity section} (a \emph{full parity section} when $|S| = 2^N$). In our companion work~\cite{BronderZ426}, we certified pure-Shannon entropy identities on the seven-pair coupling $Q_7$ over $(\Z/4\Z)^N$ bounding the $L^r$ difference energies $E_r(S)$ of full parity sections (for $r = 2, 3, 8$) and proved the sharp two-copy zero-sum inequality $6J \le 11P_3 + 13A_3$. This note establishes a complete all-dimension dichotomy for $C_d(S)$ on arbitrary partial parity sections:
 \begin{enumerate}[label=(\roman*),leftmargin=2em]
-  \item retaining the individual capacity terms in those two $Q_7$ certificates immediately yields explicit partial-section upper bounds on $E_2(S)$ and $E_3(S)$ for \emph{every} cardinality $M = |S| \le 2^N$, without uniformity or density hypotheses on $\pi_2(S)$;
-  \item in the disjoint-mask dimension window $2^{k-1} \le d \le 3\cdot 2^{k-2} - 1$ ($k \ge 2$), the top two binary bit masks form an additive quadruple in the \emph{lifted} group $(\Z/4\Z)^{2n}$ itself, giving $C_d(S) \le M^{k-2} E_2(S)$ and strictly sharpening~\eqref{eq:grenfell-cor6} for all $M \ge 2$; and
-  \item this disjoint-mask window is sharp by pigeonhole, while the embedded Boolean cubes $\{0,1\}^m \times \{0\}^{2n-m}$ saturate the trivial ceiling $C_{2^k - 1}(S) = M^{k+1}$ at every endpoint $d = 2^k - 1$ ($d = 3, 7, 15, \dots$).
+  \item retaining the individual capacity terms in our $Q_7$ certificates immediately yields explicit partial-section upper bounds on $E_2(S)$, $E_3(S)$, and $E_8(S)$ for \emph{every} cardinality $M = |S| \le 2^N$, without uniformity or density hypotheses on $\pi_2(S)$;
+  \item in the disjoint-mask dimension window $2^{k-1} \le d \le 3\cdot 2^{k-2} - 1$ ($k \ge 2$), the top two binary bit masks form an additive quadruple in $(\Z/4\Z)^{2n}$, giving $C_d(S) \le M^{k-2} E_2(S)$ and strictly sharpening~\eqref{eq:grenfell-cor6} for all $M \ge 2$;
+  \item while pigeonhole blocks any disjoint-pair $k$-mask reduction for $3\cdot 2^{k-2} \le d \le 2^k - 2$ ($k \ge 3$, starting at $d = 6$), replacing the missing mask by a difference slice $S_z = S \cap (S - z)$ and a single extra vertex $w(T) \in S_z$ combines with a per-set high-moment boosting recurrence to yield a universal ambient-dimension-free power saving $C_d(S) \le M^{k + 1 - \epsilon_k}$ ($\epsilon_k > 0$) across \emph{every} non-endpoint dimension $2^{k-1} \le d \le 2^k - 2$ (including a completely certificate-free elementary proof); and
+  \item at every Boolean-cube endpoint $d = 2^k - 1$ ($d = 3, 7, 15, \dots$), the embedded Boolean cubes $\{0,1\}^m \times \{0\}^{2n-m}$ saturate the trivial ceiling $C_{2^k - 1}(S) = M^{k+1}$ identically.
 \end{enumerate}
 
 \subsection{Main Results and Reader's Guide}
 
-Throughout, all logarithms and Shannon entropies are in base~$2$, and for any finite subset $S$ of a finite abelian group $G$ we write $r_S(z) := |\{(x,y) \in S^2 : x - y = z\}|$ and $E_r(S) := \sum_{z \in G} r_S(z)^r$ ($r \in \{2, 3\}$).
+Throughout, all logarithms and Shannon entropies are in base~$2$, and for any finite subset $S$ of a finite abelian group $G$ we write $S_z := S \cap (S - z)$, $r_S(z) := |S_z| = |\{(x,y) \in S^2 : y - x = z\}|$, and $E_p(S) := \sum_{z \in G} r_S(z)^p$ ($p > 0$).
 
 \begin{theorem}[Partial Parity-Section Energies]\label{thm:partial-energies}
-Let $N \ge 1$ and let $S \subseteq (\Z/4\Z)^N$ be any nonempty partial parity section of cardinality $M = |S|$. Conditional on the two verified pure-Shannon $Q_7$ linear-entropy identities~\eqref{eq:q7-k2-cap} and~\eqref{eq:q7-k3-cap},
+Let $N \ge 1$ and let $S \subseteq (\Z/4\Z)^N$ be any nonempty partial parity section of cardinality $M = |S|$. Conditional on the three verified pure-Shannon $Q_7$ identities~\eqref{eq:q7-k2-cap}, \eqref{eq:q7-k3-cap}, and~\eqref{eq:q7-k8-cap},
 \begin{equation}\label{eq:partial-e2-e3}
-  E_3(S) \le M^{66/19}
-  \qquad\text{and}\qquad
-  E_2(S) \le \min\!\bigl(M^{5/2}\, 2^{N/6},\; M^{52/19}\bigr).
+  E_3(S) \le M^{66/19},\;\; E_8(S) \le M^{33/4},\;\;
+  E_2(S) \le \min\!\bigl(M^{5/2}\, 2^{N/6},\, M^{52/19}\bigr).
 \end{equation}
 In Grenfell's lifted GHZ ambient group $(\Z/4\Z)^{2n}$ ($N = 2n$),
 \begin{equation}\label{eq:partial-e2-ghz}
@@ -101,28 +101,46 @@ with equality $C_2(S) = E_2(S)$ at $d = 2$. Relative to $M^{k+1}$,~\eqref{eq:cub
 \end{enumerate}
 \end{theorem}
 
+\begin{theorem}[Complete All-Dimension Non-Endpoint Saving]\label{thm:all-non-endpoint}
+For every fixed integer $k \ge 2$, there exists a constant $\epsilon_k > 0$ (independent of the ambient dimension $N$) such that for every $N \ge 1$, every nonempty partial parity section $S \subseteq (\Z/4\Z)^N$ of cardinality $M = |S|$, and every dimension $d$ in the full non-endpoint range
+\begin{equation}\label{eq:full-non-endpoint}
+  2^{k-1} \le d \le 2^k - 2,
+\end{equation}
+the ordered affine $d$-cube count satisfies
+\begin{equation}\label{eq:all-non-endpoint-bound}
+  C_d(S) \le M^{k + 1 - \epsilon_k}.
+\end{equation}
+Specifically:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item \emph{Quantitative bounds (conditional on the verified sheared $Q_7$ certificates~\eqref{eq:q7-k3-cap}, \eqref{eq:q7-k8-cap} and the Lean-verified two-copy inequality $6J \le 11P_3 + 13A_3$~\cite{BronderZ426}).} One may take $\epsilon_2 = \frac{5}{19}$, $\epsilon_3 = \frac{71}{11072}$ (yielding $C_6(S) \le M^{44217/11072}$, with the immediate one-shot bound $C_6(S) \le M^{4 - 1/400}$ requiring no iteration), and $\epsilon_4 > 10^{-7}$.
+  \item \emph{Certificate-free elementary proof.} Using only elementary Shannon inequalities (Section~\ref{sec:elem-proof}),~\eqref{eq:all-non-endpoint-bound} holds unconditionally for every $k \ge 2$ with $\epsilon_2 = \frac{1}{4}$ and $\epsilon_3 = \frac{28973}{21301913}$.
+\end{enumerate}
+\end{theorem}
+
 \begin{table}[t]
 \centering
-\caption{Comparison of lower bounds on $\log_2(M^{k+1}/C_d(S))$ (guaranteed bits saved below $M^{k+1}$) for lifted parity sections $S \subseteq (\Z/4\Z)^{2n}$ of size $M$ in the disjoint-mask window $2^{k-1} \le d \le 3\cdot 2^{k-2} - 1$, versus the endpoint obstruction at $d = 2^k - 1$.}
+\caption{Comparison of lower bounds on $\log_2(M^{k+1}/C_d(S))$ (guaranteed bits saved below $M^{k+1}$) for lifted parity sections $S \subseteq (\Z/4\Z)^{2n}$ of size $M$ across all dimensions $d \ge 2$ ($k = \lceil\log_2(d+1)\rceil$).}
 \label{tab:regimes}
 \renewcommand{\arraystretch}{1.22}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth} >{\raggedright\arraybackslash}p{0.29\textwidth} >{\raggedright\arraybackslash}p{0.34\textwidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth} >{\raggedright\arraybackslash}p{0.28\textwidth} >{\raggedright\arraybackslash}p{0.35\textwidth}@{}}
 \toprule
-Regime & Grenfell~\cite[Cor.~6]{GrenfellAffine26} & Present Work (Theorems~\ref{thm:lifted-cubes}--\ref{thm:sharpness-endpoint}) \\
+Regime & Grenfell~\cite[Cor.~6]{GrenfellAffine26} & Present Work (Theorems~\ref{thm:lifted-cubes}--\ref{thm:all-non-endpoint}) \\
 \midrule
 $0 < \log_2 M \le \frac{38}{27}n$, $d$ in~\eqref{eq:dim-window} & $0$ bits & $\frac{5}{19}\log_2 M$ bits (ambient-$n$ free, via $E_3 \le M^{66/19}$) \\
 $\frac{38}{27}n \le \log_2 M \le \frac{3}{2}n$, $d$ in~\eqref{eq:dim-window} & $0$ bits & $\frac{1}{2}\log_2 M - \frac{1}{3}n$ bits ($\frac{10}{27}n$ to $\frac{5}{12}n$ bits) \\
 $\frac{3}{2}n \le \log_2 M \le 2n$, $d$ in~\eqref{eq:dim-window} & $\gamma\bigl(\log_2 M - \frac{3}{2}n\bigr)$ ($\gamma \approx 0.0341$) & $\frac{1}{2}\log_2 M - \frac{1}{3}n$ bits ($\frac{5}{12}n$ to $\frac{2}{3}n$ bits; slope $\frac{1}{2}$) \\
-Endpoint $d = 2^k - 1$ ($d = 3, 7, \dots$) & $\gamma\bigl(\log_2 M - \frac{3}{2}n\bigr)_+$ (uses GHZ win set) & $0$ bits for general parity sections ($S_{m,2n}$ hits $M^{k+1}$) \\
+$3\cdot 2^{k-2} \le d \le 2^k - 2$ ($d = 6, 12, 13, 14, \dots$) & $\gamma\bigl(\log_2 M - \frac{3}{2}n\bigr)_+$ & $\epsilon_k \log_2 M$ bits ($\epsilon_3 = \frac{71}{11072}$, $\epsilon_4 > 10^{-7}$; $n$-free) \\
+Endpoint $d = 2^k - 1$ ($d = 3, 7, 15, \dots$) & $\gamma\bigl(\log_2 M - \frac{3}{2}n\bigr)_+$ (uses GHZ win set) & $0$ bits for general parity sections ($S_{m,2n}$ hits $M^{k+1}$) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \paragraph{Verification split and scope boundaries.}
-All proofs in Sections~\ref{sec:cubes} and~\ref{sec:sharpness} and the algebraic reductions in Section~\ref{sec:energies} are hand-checkable. Zero-import Lean~4.37.1 (\nolinkurl{lean/LiftedGhzCubes.lean}, $18$ exported theorems using only Lean's standard core axioms) formalizes the supporting algebraic, combinatorial, and cleared-denominator integer-arithmetic lemmas---specifically, Lemma~\ref{lem:cube-identities} on $\N$ representatives, top-two-bit disjointness and nonemptiness, Theorem~\ref{thm:sharpness-endpoint}(a) in full, the $1\mathrm{D}$ Boolean-cube step characterization, and the crossover/saving integer inequalities---while the injectivity of $\Phi$, singleton recovery, $C_d(S) \le M^{k-2} E_2(S)$, and the $m$-dimensional product count $[2(d+1)]^m$ are hand proofs supplemented by exact finite checks in \nolinkurl{verifiers/verify_lifted_ghz_cubes.py}. The two underlying $5$-variable pure-Shannon $Q_7$ linear-entropy identities~\eqref{eq:q7-k2-cap}--\eqref{eq:q7-k3-cap} in Theorem~\ref{thm:partial-energies} are certified by the bundled pure-stdlib zero-float Howell-submodule and Pontryagin-meet verifier, not yet formalized end-to-end in Lean~4. Three strict scope boundaries apply:
+All proofs in Sections~\ref{sec:cubes}, \ref{sec:sharpness}, and~\ref{sec:all-non-endpoint} (including the certificate-free Theorem~\ref{thm:all-non-endpoint}(b)) and the algebraic reductions in Section~\ref{sec:energies} are hand-checkable. Zero-import Lean~4.37.1 (\nolinkurl{lean/LiftedGhzCubes.lean}, $26$ exported theorems using only Lean's standard core axioms) formalizes the supporting algebraic, combinatorial, and cleared-denominator integer-arithmetic lemmas---specifically, Lemma~\ref{lem:cube-identities} on $\N$ representatives, top-two-bit disjointness and nonemptiness, Theorem~\ref{thm:sharpness-endpoint}(a) in full, the $1\mathrm{D}$ Boolean-cube step characterization, the crossover/saving integer inequalities, the slice-intersection and slice-disjointness identities, and the cleared-denominator moment-boosting algebra---while the injectivity of $\Phi$ and of the slice-plus-vertex map, singleton recovery, $C_d(S) \le M^{k-2} E_2(S)$, the $m$-dimensional product count $[2(d+1)]^m$, and the Hölder/entropy derivations are hand proofs supplemented by exact finite checks in \nolinkurl{verifiers/verify_lifted_ghz_cubes.py}. The three underlying $5$-variable pure-Shannon $Q_7$ linear-entropy identities~\eqref{eq:q7-k2-cap}, \eqref{eq:q7-k3-cap}, and~\eqref{eq:q7-k8-cap} are certified by the bundled pure-stdlib zero-float Howell-submodule and Pontryagin-meet verifier, not yet formalized end-to-end in Lean~4; the two-copy inequality $6J \le 11P_3 + 13A_3$ used in Section~\ref{sec:moment-boost} is Lean-verified in~\cite{BronderZ426}. Four strict scope boundaries apply:
 \begin{enumerate}[label=(\arabic*),leftmargin=2em]
-  \item Theorem~\ref{thm:lifted-cubes} bounds \emph{lifted} affine cubes in $(\Z/4\Z)^{2n}$ and does \emph{not} improve Grenfell's binary quadruple bound~\cite[Theorem~5]{GrenfellAffine26} (perfect affine sources achieve $E(P) = M^3$ in $\F_2^{2n}$) or the unrestricted classical GHZ parallel-repetition exponent.
-  \item Theorems~\ref{thm:partial-energies} and~\ref{thm:lifted-cubes} use only parity injectivity and no GHZ winning-set compatibility; hence sharpness on genuine GHZ winning sets is not claimed.
+  \item Theorems~\ref{thm:lifted-cubes} and~\ref{thm:all-non-endpoint} bound \emph{lifted} affine cubes in $(\Z/4\Z)^N$ and do \emph{not} improve Grenfell's binary quadruple bound~\cite[Theorem~5]{GrenfellAffine26} (perfect affine sources achieve $E(P) = M^3$ in $\F_2^{2n}$) or the unrestricted classical GHZ parallel-repetition exponent.
+  \item Theorems~\ref{thm:partial-energies}, \ref{thm:lifted-cubes}, and~\ref{thm:all-non-endpoint} use only parity injectivity and no GHZ winning-set compatibility; hence sharpness on genuine GHZ winning sets is not claimed.
+  \item In Theorem~\ref{thm:all-non-endpoint}, the saving $\epsilon_k > 0$ depends on $k$ and is neither uniform in $k$ nor optimized (for example $\epsilon_4 \approx 1.16 \times 10^{-7}$).
   \item Theorem~\ref{thm:sharpness-endpoint}(b) rules out any universal saving below $M^{k+1}$ at $d = 2^k - 1$ (starting at $d = 3$) from parity injectivity alone. Moreover, for every dyadic size $M = 2^m$ with $m \le n$, $S_{m,2n}$ is itself a lifted subset of the wins of the deterministic strategy $f = g = 0$, $h(z) = z$ on $P = \{(x, 0) : x \in \{0,1\}^m \times \{0\}^{n-m}\}$ (since $e(x,0) = h(x) + (x \vee 0) = 0$), so no universal saving below $M^3$ at $d = 3$ is possible at dyadic sizes $M = 2^m \le 2^n$ even with the GHZ winning constraint, and beating $M^3$ above $2^n$ requires coupling the $(\Z/4\Z)^{2n}$ lift to $e(x,y) = 0$.
 \end{enumerate}
 
@@ -152,39 +170,43 @@ Condition~\textup{(CI3)} asserts conditional independence of the \emph{resampled
 because $(A, B, T)$ and $(A, B, A', B')$ are in bijection on $\{A' + B' = A + B\}$. The stronger statement that $T = A' - A$ is conditionally independent of $(A, B)$ given $(A+B, C, D)$ is false in general and is never used in our certificates~\cite{BronderZ426}.
 \end{remark}
 
-\subsection{Proof of Theorem~\ref{thm:partial-energies}}
+\subsection{Variational identity and proof of Theorem~\ref{thm:partial-energies}}
+
+For any real $p > 0$ and any finite set $S$ in a finite abelian group, the $p$-th difference energy $E_p(S) = \sum_z r_S(z)^p$ satisfies the exact entropy variational identity
+\begin{equation}\label{eq:variational-ep}
+  \log_2 E_p(S) \;=\; \max_{(X, Y) \in S^2} \bigl\{ H(Y - X) + p\, H(X \mid Y - X) \bigr\},
+\end{equation}
+where the maximum ranges over all joint laws on $S^2$. Indeed, for any joint law with difference marginal $\nu(z) = \Pr[Y - X = z]$, we have $H(X \mid Y - X = z) \le \log_2 r_S(z)$, so
+\begin{align*}
+  H(Y - X) + p\, H(X \mid Y - X)
+  &\le \sum_z \nu(z) \log_2 \frac{r_S(z)^p}{\nu(z)} \\
+  &\le \log_2 \sum_z r_S(z)^p = \log_2 E_p(S)
+\end{align*}
+by Jensen's inequality, with equality uniquely at the symmetric pair law
+\begin{equation}\label{eq:max-pair-law}
+  \Pr[(X, Y) = (x, y)] = \frac{r_S(y - x)^{p - 1}}{E_p(S)} \qquad (x, y \in S),
+\end{equation}
+which is invariant under $(X, Y) \mapsto (Y, X)$ because $r_S(-z) = r_S(z)$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:partial-energies}]
-We verify the two bounds in turn.
+We verify the three bounds in turn.
 
 \emph{Step 1: $E_2(S) \le M^{5/2} 2^{N/6}$.}
-Let $(X_1, Y_1, X_2, Y_2)$ be uniform on the $E_2(S)$ additive quadruples $(x_1, y_1, x_2, y_2) \in S^4$ with $x_1 - y_1 = x_2 - y_2$, and set $(A, B) := (X_1, -Y_1)$. Then
-\[
-  \Pr[A + B = z] = \frac{r_S(z)^2}{E_2(S)}, \qquad
-  \Pr[A = x,\, B = -y] = \frac{r_S(x-y)}{E_2(S)},
-\]
-whence $2 H(A, B) - H(A + B) = \log_2 E_2(S)$.
+Take $(X, Y)$ with the maximizing $p = 2$ law~\eqref{eq:max-pair-law} and set $(A, B) := (X, -Y) \in S \times (-S)$. By~\eqref{eq:variational-ep}, $2 H(A, B) - H(A + B) = H(Y - X) + 2 H(X \mid Y - X) = \log_2 E_2(S)$.
 
-Form the $Q_7$ coupling $(A, B, C, D, T)$ supported on $S \times (-S)$. Replaying the scale-$12$ pure-Shannon Howell-submodule certificate \nolinkurl{cert_q7_k2_8_3.json} (19 nonnegative inequalities, 20 symmetry/Markov equalities; verified in Suite~1 of \nolinkurl{verify_lifted_ghz_cubes.py}) yields the exact linear combination of Shannon inequalities
+Form the $Q_7$ coupling $(A, B, C, D, T)$ supported on $S \times (-S)$. Replaying the scale-$12$ pure-Shannon Howell-submodule certificate \nolinkurl{cert_q7_k2_8_3.json} (19 nonnegative inequalities, 20 symmetry/Markov equalities; Suite~1 of \nolinkurl{verify_lifted_ghz_cubes.py}) yields
 \begin{equation}\label{eq:q7-k2-cap}
   12\bigl(2 H(A, B) - H(A + B)\bigr) \le 16 H(D) + 2 H(2D + 2T) + 7 H(B, C).
 \end{equation}
-Since $D \in S$ has at most $M$ values ($H(D) \le \log_2 M$), $(B, C) \in (-S)^2$ has at most $M^2$ values ($H(B, C) \le 2 \log_2 M$), and $2D + 2T \in 2(\Z/4\Z)^N \cong (\Z/2\Z)^N$ has at most $2^N$ values ($H(2D + 2T) \le N$), inequality~\eqref{eq:q7-k2-cap} gives
-\[
-  12 \log_2 E_2(S) \le 16 \log_2 M + 2N + 14 \log_2 M = 30 \log_2 M + 2N,
-\]
-whence $E_2(S) \le M^{5/2} 2^{N/6}$ (and $E_2(S) \le M^{5/2} 2^{n/3}$ when $N = 2n$).
+Since $D \in S$ ($H(D) \le \log_2 M$), $(B, C) \in (-S)^2$ ($H(B, C) \le 2 \log_2 M$), and $2D + 2T \in 2(\Z/4\Z)^N \cong (\Z/2\Z)^N$ ($H(2D + 2T) \le N$), inequality~\eqref{eq:q7-k2-cap} gives $12 \log_2 E_2(S) \le 30 \log_2 M + 2N$, whence $E_2(S) \le M^{5/2} 2^{N/6}$ (and $E_2(S) \le M^{5/2} 2^{n/3}$ when $N = 2n$).
 
-\emph{Step 2: $E_3(S) \le M^{66/19}$ and $E_2(S) \le M^{52/19}$.}
-Take $(X_1, Y_1) \in S^2$ with law $\Pr[(X_1, Y_1) = (x, y)] = r_S(x - y)^2 / E_3(S)$ (the first pair of a uniform $3$-collision $(X_1, Y_1, X_2, Y_2, X_3, Y_3)$ with $X_1 - Y_1 = X_2 - Y_2 = X_3 - Y_3$), and apply Grenfell's sheared coordinates $(U, V) := (X_1, Y_1 - X_1)$~\cite{GrenfellCubic26,BronderZ426}. Then $U \in S$ and $U + V = Y_1 \in S$ are both supported on the partial parity section $S$, while
-\[
-  3 H(U, V) - 2 H(V) = 3 H(X_1, Y_1) - 2 H(Y_1 - X_1) = \log_2 E_3(S).
-\]
-Form the $Q_7$ coupling on $(U, V)$; every one of the seven sheared pairs $(U_r, V_r)$ satisfies $U_r \in S$ and $U_r + V_r \in S$, giving the $14$ sheared parity-closure rules $2U_r \to U_r$ and $2(U_r + V_r) \to U_r + V_r$. Replaying the scale-$19$ pure-Shannon certificate \nolinkurl{cert_q7_k3_sheared_66_19.json} (26 inequalities, 29 equalities; Suite~1 of \nolinkurl{verify_lifted_ghz_cubes.py}) yields
-\begin{equation}\label{eq:q7-k3-cap}
-  19\bigl(3 H(U, V) - 2 H(V)\bigr) \le 39 H(U) + 27 H(U + V),
-\end{equation}
-with \emph{zero} $2$-torsion capacity rows. Since both $U$ and $U + V$ take values in $S$ of cardinality $M$, $H(U) \le \log_2 M$ and $H(U + V) \le \log_2 M$, yielding $19 \log_2 E_3(S) \le 66 \log_2 M$, i.e., $E_3(S) \le M^{66/19}$ independent of $N$. Finally, Cauchy--Schwarz on $r_S(z)$ gives
+\emph{Step 2: $E_3(S) \le M^{66/19}$, $E_8(S) \le M^{33/4}$, and $E_2(S) \le M^{52/19}$.}
+For any $k \in \{3, 8\}$, take $(X, Y) \in S^2$ with the maximizing $p = k$ law~\eqref{eq:max-pair-law}, and apply Grenfell's sheared coordinates $(U, V) := (X, Y - X)$~\cite{GrenfellCubic26,BronderZ426}. Both $U = X \in S$ and $U + V = Y \in S$ lie in the partial parity section $S$, and $k H(U, V) - (k - 1) H(V) = H(V) + k H(U \mid V) = \log_2 E_k(S)$. Forming the $Q_7$ coupling on $(U, V)$ preserves all $14$ sheared parity-closure rules $2U_r \to U_r$ and $2(U_r + V_r) \to U_r + V_r$. Replaying the scale-$19$ certificate \nolinkurl{cert_q7_k3_sheared_66_19.json} and the scale-$8$ certificate \nolinkurl{cert_q7_k8_sheared_33_4.json} (Suite~1 of \nolinkurl{verify_lifted_ghz_cubes.py}) yields
+\begin{align}
+  19\bigl(3 H(U, V) - 2 H(V)\bigr) &\le 39 H(U) + 27 H(U + V), \label{eq:q7-k3-cap} \\
+   8\bigl(8 H(U, V) - 7 H(V)\bigr) &\le 44 H(U) + 22 H(U + V), \label{eq:q7-k8-cap}
+\end{align}
+both with \emph{zero} $2$-torsion capacity rows. Since $H(U), H(U + V) \le \log_2 M$, we obtain $E_3(S) \le M^{66/19}$ and $E_8(S) \le M^{66/8} = M^{33/4}$ independent of $N$ (Lean~4: \nolinkurl{e8_from_sheared_q7_capacity}). Finally, Cauchy--Schwarz on $r_S(z)$ gives
 \begin{align*}
   E_2(S) &= \sum_{z \in (\Z/4\Z)^N} r_S(z)^{1/2}\, r_S(z)^{3/2} \\
          &\le \Bigl(\sum_z r_S(z)\Bigr)^{1/2} \Bigl(\sum_z r_S(z)^3\Bigr)^{1/2}
@@ -227,7 +249,7 @@ Consider the map sending a valid ordered affine $d$-cube $(b, v_1, \dots, v_d)$ 
 \end{align*}
 We claim $\Phi$ is injective. Indeed, given $w(\varnothing)$ and $w(B_0), \dots, w(B_{k-1}) \in S$, whenever $w(B)$ and $w(D)$ are known in $S$, Lemma~\ref{lem:cube-identities}(i) fixes $w(B \triangle D) \bmod 2$ and hence $w(B \triangle D) \in S$ by parity injectivity on $S$; Lemma~\ref{lem:cube-identities}(ii) then fixes $2\,w(B \cap D) \in (\Z/4\Z)^{2n}$, hence $w(B \cap D) \bmod 2$ and $w(B \cap D) \in S$. Thus $w(A)$ is uniquely determined for every set $A$ in the boolean ring generated by $\{B_0, \dots, B_{k-1}\}$ under $\triangle$ and $\cap$. For each $j \in [d]$, starting from $I_j := \bigcap_{r : j \in B_r} B_r$ (nonempty since $j \ge 1$) and iteratively applying $I \mapsto I \triangle (I \cap B_r) = I \setminus B_r$ for every $r$ with $j \notin B_r$ recovers the singleton $\{j\}$. Hence $b = w(\varnothing)$ and $v_j = w(\{j\}) - w(\varnothing)$ are uniquely recovered for all $j \in [d]$.
 
-By Lemma~\ref{lem:cube-identities}(iii) and $B_{k-1} \cap B_{k-2} = \varnothing$, the first component of $\Phi$ is an additive quadruple in $S^4$, so it takes at most $E_2(S)$ values; the remaining $k-2$ coordinates lie in $S^{k-2}$ and take at most $M^{k-2}$ values. Thus $C_d(S) \le M^{k-2} E_2(S)$. At $d = 2$ ($k = 2$), $B_1 = \{2\}$, $B_0 = \{1\}$, and $C_2(S) = E_2(S)$ identically. Combining with Theorem~\ref{thm:partial-energies} yields~\eqref{eq:cube-bound}. Finally, at $\log_2 M = \frac{3}{2} n$ the saving $\frac{1}{2}\log_2 M - \frac{1}{3} n$ equals $\frac{3}{4}n - \frac{1}{3}n = \frac{5}{12}n$, and its slope $\frac{1}{2}$ strictly exceeds $\gamma = \frac{24891}{729773}$ (Lean~4: \textup{\texttt{saving\_at\_three\_halves\_n\_and\_slope}}).
+By Lemma~\ref{lem:cube-identities}(iii) and $B_{k-1} \cap B_{k-2} = \varnothing$, the first component of $\Phi$ is an additive quadruple in $S^4$, so it takes at most $E_2(S)$ values; the remaining $k-2$ coordinates lie in $S^{k-2}$ and take at most $M^{k-2}$ values. Thus $C_d(S) \le M^{k-2} E_2(S)$. At $d = 2$ ($k = 2$), $B_1 = \{2\}$, $B_0 = \{1\}$, and $C_2(S) = E_2(S)$ identically. Combining with Theorem~\ref{thm:partial-energies} yields~\eqref{eq:cube-bound}. Finally, at $\log_2 M = \frac{3}{2} n$ the saving $\frac{1}{2}\log_2 M - \frac{1}{3} n$ equals $\frac{3}{4}n - \frac{1}{3}n = \frac{5}{12}n$, and its slope $\frac{1}{2}$ strictly exceeds $\gamma = \frac{24891}{729773}$ (Lean~4: \textup{\texttt{saving\_at\_three\_halves\_n\_and\_slope}}). Note that the same boolean-ring reconstruction on $b$ and $w(B_0), \dots, w(B_{k-1})$ proves the elementary bound $C_d(S) \le M^{k+1}$ for all $d \le 2^k - 1$.
 \end{proof}
 
 \section{Window Sharpness and the Endpoint Obstruction}\label{sec:sharpness}
@@ -245,9 +267,161 @@ Because $S_{m,2n} = \{0,1\}^m \times \{0\}^{2n-m}$ is a Cartesian product of $m$
 (Formalized in Lean~4 as \textup{\texttt{bool\_cube\_1d\_iff}}.) Therefore $C_d(\{0,1\}) = 2(d+1)$ and $C_d(S_{m,2n}) = [2(d+1)]^m$. When $d = 2^k - 1$, $2(d+1) = 2^{k+1}$ (\textup{\texttt{endpoint\_bool\_cube\_matches\_trivial}}), so $C_{2^k - 1}(S_{m,2n}) = (2^{k+1})^m = (2^m)^{k+1} = M^{k+1}$.
 \end{proof}
 
-\begin{remark}[The first open dimension $d = 3$]\label{rem:d3}
-At $d = 3$ ($k = 2$), the disjoint-mask window~\eqref{eq:dim-window} misses $d = 3$ because $3 = 2^2 - 1$, and Theorem~\ref{thm:sharpness-endpoint}(b) shows that $S_{m,2n}$ achieves $C_3(S_{m,2n}) = 8^m = M^3$ at every dyadic size $M = 2^m \le 2^{2n}$ (including $m = \lfloor 3n/2 \rfloor$ and $m = 2n$). Meanwhile, for $d = 6, 7$ ($k = 3$), Theorem~\ref{thm:sharpness-endpoint}(a) blocks any $3$-mask disjoint-pair reduction, while $d = 6$ still has $C_6(\{0,1\}^m) = 14^m < 16^m = M^4$ and $d = 7$ saturates $16^m = M^4$. Thus a genuine improvement over~\eqref{eq:grenfell-cor6} at $d = 3$ must exploit the compatibility of the three GHZ strategy tables $(f, g, h)$ beyond parity injectivity, whereas at $d = 6$ an entropy inequality directly on $3$-mask cubes in $(\Z/4\Z)^{2n}$ remains open even for general partial parity sections.
+\begin{remark}[The remaining open frontier $d = 2^k - 1$]\label{rem:d3}
+Theorem~\ref{thm:all-non-endpoint} below closes every non-endpoint dimension $3\cdot 2^{k-2} \le d \le 2^k - 2$ missed by the disjoint-mask window~\eqref{eq:dim-window} (starting at $d = 6$, which now satisfies $C_6(S) \le M^{44217/11072}$). By Theorem~\ref{thm:sharpness-endpoint}(b), the sole remaining dimensions where $C_d(S)$ can saturate $M^{k+1}$ on general partial parity sections are the exact Boolean-cube endpoints $d = 2^k - 1$ ($d = 3, 7, 15, \dots$). In particular, beating~\eqref{eq:grenfell-cor6} at $d = 3$ above $M = 2^n$ must exploit the compatibility of the three GHZ strategy tables $(f, g, h)$ beyond parity injectivity.
 \end{remark}
+
+\section{Strict Savings for All Non-Endpoint Dimensions}\label{sec:all-non-endpoint}
+
+We now prove Theorem~\ref{thm:all-non-endpoint}. The case $M \le 1$ is trivial ($C_d(S) = 1$), so assume $M \ge 2$ and write $L := \log_2 M > 0$. Because appending zero directions $v_{d+1} = \dots = v_{2^k - 2} = 0$ injects $d$-cubes into $(2^k - 2)$-cubes, it suffices to prove~\eqref{eq:all-non-endpoint-bound} at the top non-endpoint dimension $d = 2^k - 2$ for each $k \ge 2$. The base case $k = 2$ ($d = 2$) is $C_2(S) = E_2(S) \le M^{52/19}$ ($\epsilon_2 = 5/19$) from Theorem~\ref{thm:partial-energies}.
+
+\subsection{Slice-plus-vertex reduction}\label{sec:slice-reduction}
+
+For any $z \in (\Z/4\Z)^N$, recall $S_z = S \cap (S - z)$ and $r_S(z) = |S_z|$. Fixing the last direction $v_{j+1} = z$ gives the exact slicing identity
+\begin{equation}\label{eq:slicing-id}
+  \sum_{z \in (\Z/4\Z)^N} C_j(S_z) = C_{j+1}(S) \qquad (j \ge 0).
+\end{equation}
+
+\begin{lemma}[Slice-plus-vertex reduction]\label{lem:slice-vertex}
+Let $k \ge 3$ and put $m := 2^{k-1}$. For every nonempty partial parity section $S \subseteq (\Z/4\Z)^N$ of cardinality $M$, writing $a_z := C_{m-2}(S_z)$, we have
+\begin{equation}\label{eq:slice-bound}
+  C_{2m - 2}(S) \;\le\; \sum_{z \in (\Z/4\Z)^N} r_S(z)\, a_z,
+  \qquad
+  \sum_{z \in (\Z/4\Z)^N} a_z = C_{m-1}(S) \le M^k.
+\end{equation}
+Consequently, if $C_{m-2}(S') \le |S'|^{k - \epsilon_{k-1}}$ holds for all partial parity sections $S'$ ($\epsilon_{k-1} > 0$) and $E_p(S) \le M^{p + q}$ holds for some $p > k + 1 - \epsilon_{k-1}$ and $0 \le q < \epsilon_{k-1}$, then $C_{2m-2}(S) \le M^{k + 1 - \epsilon_k}$ with
+\begin{equation}\label{eq:holder-eps}
+  \epsilon_k \;:=\; \frac{\epsilon_{k-1} - q}{p - k + \epsilon_{k-1}} \;>\; 0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Encode each ordered $(2m - 2)$-cube $(b, v_1, \dots, v_{2m-2})$ in $S$ by:
+\begin{itemize}[leftmargin=2em]
+  \item the slice direction $z := v_{m-1}$;
+  \item the ordered $(m - 2)$-cube with base $b$ and grouped steps $u_i := v_i + v_{i+m}$ for $1 \le i \le m - 2$; and
+  \item the single extra vertex $w(T)$, where $T := \{m, m+1, \dots, 2m - 2\}$.
+\end{itemize}
+Because $m - 1 \notin \{i, i+m\}$ for all $1 \le i \le m - 2$ and $m - 1 \notin T$ (Lean~4: \nolinkurl{slice_disjoint_from_slice_dir}), adding $z = v_{m-1}$ to any vertex of the grouped $(m-2)$-cube or to $w(T)$ yields another vertex of the original $(2m-2)$-cube, which lies in $S$. Thus the entire grouped $(m-2)$-cube and the point $w(T)$ lie inside $S_z$.
+
+To verify injectivity of this encoding, observe that for each $1 \le i \le m - 2$, $\{i, i+m\} \cap T = \{i+m\}$ (Lean~4: \nolinkurl{slice_pair_inter_T_singleton}). From $b = w(\varnothing)$, $w(\{i, i+m\}) = b + u_i$, and $w(T)$, Lemma~\ref{lem:cube-identities}(i)--(ii) and parity injectivity on $S$ uniquely recover $w(\{i+m\}) \in S$, hence $v_{i+m} = w(\{i+m\}) - b$, $v_i = u_i - v_{i+m}$, and finally $v_m = w(T) - b - \sum_{i=1}^{m-2} v_{i+m}$ (while $v_{m-1} = z$). Counting choices for each fixed $z$ gives at most $a_z$ grouped $(m-2)$-cubes times at most $r_S(z)$ choices for $w(T) \in S_z$, proving the first inequality of~\eqref{eq:slice-bound}. The second follows from~\eqref{eq:slicing-id} at $j = m - 2$ and the elementary $k$-mask bound $C_{2^{k-1} - 1}(S) \le M^k$.
+
+For the Hölder step, set $\alpha := 1 / (p - k + \epsilon_{k-1}) \in (0, 1)$. For every $z$ with $r_S(z) > 0$, the inductive hypothesis $a_z \le r_S(z)^{k - \epsilon_{k-1}}$ gives
+\[
+  r_S(z)\, a_z = a_z^{1-\alpha} \bigl(r_S(z)\, a_z^\alpha\bigr)
+  \le a_z^{1-\alpha}\, r_S(z)^{1 + \alpha(k - \epsilon_{k-1})}
+  = a_z^{1-\alpha} (r_S(z)^p)^\alpha.
+\]
+Applying Hölder's inequality with exponents $(\frac{1}{1-\alpha}, \frac{1}{\alpha})$ yields
+\[
+  C_{2m-2}(S) \le \Bigl(\sum_z a_z\Bigr)^{1-\alpha} \Bigl(\sum_z r_S(z)^p\Bigr)^\alpha
+  \le M^{k(1-\alpha) + (p+q)\alpha} = M^{k + 1 - \epsilon_k},
+\]
+since $1 - \alpha(p + q - k) = \frac{(p - k + \epsilon_{k-1}) - (p + q - k)}{p - k + \epsilon_{k-1}} = \epsilon_k$.
+\end{proof}
+
+\subsection{Immediate dimension-six bound}\label{sec:c6-oneshot}
+
+Applying Lemma~\ref{lem:slice-vertex} at $k = 3$ ($2m - 2 = 6$) with $\epsilon_2 = \frac{5}{19}$ and $E_8(S) \le M^{33/4}$ ($p = 8$, $q = \frac{1}{4} < \frac{5}{19}$) from Theorem~\ref{thm:partial-energies} yields immediately
+\[
+  \epsilon_3 = \frac{\frac{5}{19} - \frac{1}{4}}{8 - 3 + \frac{5}{19}} = \frac{1/76}{100/19} = \frac{1}{400},
+  \qquad
+  C_6(S) \le M^{4 - 1/400}
+\]
+(Lean~4: \nolinkurl{holder_step_saving_c6_one_shot}), resolving $d = 6$ with no moment iteration.
+
+\subsection{Per-set high-moment boosting via \texorpdfstring{$6J \le 11P_3 + 13A_3$}{6J <= 11 P3 + 13 A3}}\label{sec:moment-boost}
+
+To reach all $k \ge 3$ (and sharpen $d = 6$), we drive the high-moment excess $q$ to zero set by set.
+
+\begin{proposition}[Per-set moment boosting]\label{prop:moment-boost-6j}
+Let $S \subseteq (\Z/4\Z)^N$ be a partial parity section of cardinality $M \ge 2$. Suppose $E_p(S) \le M^{p + q}$ for some $p \ge \frac{16}{11}$ and $q \ge 0$. Then $E_{p'}(S) \le M^{p' + q'}$ with
+\begin{equation}\label{eq:6j-recurrence}
+  p' := \frac{11p + 4}{7}, \qquad q' := \frac{11}{14} q.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $(X, Y) \in S^2$ be the symmetric maximizing pair~\eqref{eq:max-pair-law} for $E_{p'}(S)$, and form the two-step Markov chain $X \to Y \to W$ by sampling $W$ from the conditional law $P_{Y \mid X}(\cdot \mid Y)$ independently of $X$ given $Y$. Since $(X, Y) \sim (Y, X)$ implies $X \sim Y$, we have $(Y, W) \sim (X, Y)$. Put
+\[
+  A := Y - X, \quad B := W - Y, \quad C := A + B = W - X,
+\]
+and set $h := H(A) = H(B)$, $i := I(X; A) = I(Y; B)$, $u := I(A; B)$, $t := I(X; C)$, and $a := L - H(X) \ge 0$. By the Markov property $I(W; X \mid Y) = 0$, we have $H(A, B \mid X) = H(A \mid X) + H(B \mid Y) = 2(h - i)$, while $H(A, B) = 2h - u$; hence $I(X; A, B) = 2i - u$, and data processing gives
+\begin{equation}\label{eq:markov-t}
+  t = I(X; C) \le I(X; A, B) = 2i - u.
+\end{equation}
+Moreover, given $(X, 2A)$, we know $2Y = 2X + 2A$, which fixes $Y \in S$ by parity injectivity and hence fixes $A = Y - X$; thus $H(A \mid X, 2A) = 0$ and
+\begin{equation}\label{eq:carry-charge}
+  H(A \mid 2A) = I(X; A \mid 2A) = I(X; A) - I(X; 2A) \le i.
+\end{equation}
+Identically, $H(B \mid 2B) \le I(Y; B) = i$ and $H(C \mid 2C) \le I(X; C) = t$.
+
+Apply the Lean-verified two-copy zero-sum inequality $6J \le 11 P_3 + 13 A_3$~\cite[Theorem~2.5]{BronderZ426} to the zero-sum triple $(A, B, -C)$ on $(\Z/4\Z)^N$ (using $6$-fold $S_3$ symmetrization as in~\cite[Theorem~2.5]{BronderZ426}, which preserves $J = H(A, B) = 2h - u$, $3 P_3 = H(2A) + H(2B) + H(2C)$, and $3 A_3 = H(A \mid 2A) + H(B \mid 2B) + H(C \mid 2C)$). Using $P_3 + A_3 = \frac{1}{3}(2h + H(C))$ and~\eqref{eq:carry-charge} yields
+\[
+  18(2h - u) \le 11\bigl(2h + H(C)\bigr) + 2(2i + t),
+\]
+so $14h \le 11 H(C) + 18u + 4i + 2t$. By the variational bound~\eqref{eq:variational-ep} at $(X, W)$ for $E_p(S) \le M^{p+q}$, we have $H(C) + p H(X \mid C) \le (p+q)L$, equivalently $H(C) \le qL + p(L - H(X) + I(X; C)) = qL + p(a + t)$. Substituting $u \le 2i - t$ from~\eqref{eq:markov-t} and this bound on $H(C)$ gives
+\[
+  14h \le 11 q L + 11 p a + 40 i + (11p - 16) t
+      \le 11 q L + (22p + 8)(a + i),
+\]
+using $11p - 16 \ge 0$, $t \le 2i$ (since $u \ge 0$), and $11p a \le (22p + 8)a$ (Lean~4: \nolinkurl{moment_recurrence_6j_algebra}). Since $a + i = L - H(X) + I(X; A) = L - H(X \mid A)$, dividing by $14$ gives
+\[
+  \log_2 E_{p'}(S) = H(A) + \frac{11p + 4}{7} H(X \mid A) \le \Bigl(\frac{11p + 4}{7} + \frac{11}{14} q\Bigr) L,
+\]
+completing the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:all-non-endpoint}(a)]
+Starting from $(p_0, q_0) = (8, \frac{1}{4})$ (Theorem~\ref{thm:partial-energies}), iterating Proposition~\ref{prop:moment-boost-6j} gives the closed-form sequence
+\[
+  p_j = 9\Bigl(\frac{11}{7}\Bigr)^j - 1 \to \infty,
+  \qquad
+  q_j = \frac{1}{4}\Bigl(\frac{11}{14}\Bigr)^j \to 0.
+\]
+Inductively on $k \ge 3$: given $\epsilon_{k-1} > 0$, choose $j$ large enough that $p_j \ge k + 1$ and $q_j < \epsilon_{k-1}$, and apply Lemma~\ref{lem:slice-vertex} to obtain $\epsilon_k > 0$. At $k = 3$ and $j = 1$, $(p_1, q_1) = (\frac{92}{7}, \frac{11}{56})$ yields $\epsilon_3 = \frac{71}{11072}$ and $C_6(S) \le M^{44217/11072}$ (Lean~4: \nolinkurl{moment_step1_c6_44217_11072}). At $k = 4$ and $j = 17$,~\eqref{eq:holder-eps} gives $\epsilon_4 > 10^{-7}$ (verified in exact rational arithmetic in Suite~6 of \nolinkurl{verify_lifted_ghz_cubes.py}).
+\end{proof}
+
+\subsection{Certificate-free elementary proof}\label{sec:elem-proof}
+
+For a completely self-contained proof of~\eqref{eq:all-non-endpoint-bound} requiring neither $Q_7$ certificates nor $6J \le 11P_3 + 13A_3$, we use the five elementary Shannon inequalities of~\cite[Theorem~3.2]{BronderZ426} in equal-entropy form.
+
+\begin{lemma}[Elementary $4$-term zero-sum bound]\label{lem:elem-4j}
+Let $(X_1, X_2, X_3, X_4)$ be any finitely supported random tuple in $(\Z/4\Z)^N$ satisfying $X_1 - X_2 = X_3 - X_4$, with joint entropy $J := H(X_1, X_2, X_3, X_4)$, marginal bounds $H(X_j) \le h$, and carry bounds $H(X_j \mid 2 X_j) \le i$ for all $j \in \{1, 2, 3, 4\}$. Then
+\begin{equation}\label{eq:elem-4j}
+  4 J \;\le\; 11 h + 2 i.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $U := X_1 - X_3$, $V := X_2 + X_3$, and $Z := U - V = X_1 - X_2 + 2 X_3$ in $(\Z/4\Z)^N$. Whenever two variable lists $(L_1, L_2)$ jointly determine $(X_1, X_2, X_3, X_4)$ and share a common function $F$, submodularity gives $H(L_1) + H(L_2) \ge J + H(F)$. Applying this to the three triples
+\begin{gather*}
+  \bigl((X_2, X_3),\, (X_1, X_4);\, V\bigr), \quad
+  \bigl((X_1, X_3),\, (X_2, X_4);\, U\bigr), \\
+  \bigl((U, V),\, (X_3, X_4);\, Z\bigr),
+\end{gather*}
+applying subadditivity $H(U, V) \le H(U) + H(V)$ and $H(X_a, X_b) \le 2h$, and summing cancels $H(U) + H(V)$ to yield $3 J + H(Z) \le 10 h$. Next, since $X_1 - X_2 = Z - 2 X_3$, the pair $(X_1, Z)$ determines $2 X_2$ (as $2 X_2 = 2 X_1 - 2 Z$), and $(X_1, Z, X_2)$ determines $2 X_3 = Z - (X_1 - X_2)$, while $(X_1, X_2, X_3)$ determines $X_4$; therefore
+\begin{align*}
+  J &= H(X_1, Z, X_2, X_3) \\
+    &\le H(X_1) + H(Z) + H(X_2 \mid 2 X_2) + H(X_3 \mid 2 X_3)
+     \le h + H(Z) + 2 i.
+\end{align*}
+Adding the two inequalities cancels $H(Z)$ and gives $4 J \le 11 h + 2 i$ (Lean~4: \nolinkurl{elementary_4j_list_algebra}; all $64$ scalar $(\Z/4\Z)^3$ dependencies checked in Suite~6 of \nolinkurl{verify_lifted_ghz_cubes.py}).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:all-non-endpoint}(b)]
+Applying Lemma~\ref{lem:elem-4j} to a uniform additive quadruple $(X_1, X_2, X_3, X_4)$ in $S^4$ (where $H(X_j) \le L$ and $H(X_j \mid 2 X_j) = 0$ by parity injectivity on $S$) gives $4 \log_2 E_2(S) \le 11 L$, i.e., $E_2(S) \le M^{11/4}$, providing the base case $\epsilon_2 = \frac{1}{4}$ and starting moment $(p_0, q_0) = (2, \frac{3}{4})$.
+
+For the elementary moment-boosting step, suppose $E_p(S) \le M^{p+q}$ with $p \ge 2$ and $q \ge 0$, and put $p' := \frac{8p + 2}{5}$, $q' := \frac{4}{5} q$. Form the same Markov chain $X \to Y \to W$ as in Proposition~\ref{prop:moment-boost-6j} for $E_{p'}(S)$ with $A = Y - X$, $B = W - Y$, $C = A + B$, and adjoin a conditionally independent copy $(A', B')$ of $(A, B)$ given $C$. Then $(A, -B, A', -B')$ satisfies $A - (-B) = C = A' - (-B')$, all four marginals have entropy $h$ and carry entropy at most $i$, and
+\[
+  J = H(A, B, A', B') = 2 H(A, B) - H(C) = 4h - 2u - H(C).
+\]
+Lemma~\ref{lem:elem-4j} gives $4(4h - 2u - H(C)) \le 11 h + 2 i$, i.e., $5h \le 4 H(C) + 8 u + 2 i$. Substituting $u \le 2i - t$ and $H(C) \le q L + p(a + t)$ yields
+\[
+  5h \le 4 q L + 4 p a + 18 i + (4p - 8) t \le 4 q L + (8p + 2)(a + i)
+\]
+using $p \ge 2$ and $t \le 2i$ (Lean~4: \nolinkurl{moment_recurrence_4j_algebra}). Dividing by $5$ yields $E_{p'}(S) \le M^{p' + q'}$. Iterating sends $p \to \infty$ and $q \to 0$, so Lemma~\ref{lem:slice-vertex} yields $\epsilon_k > 0$ for every $k \ge 2$. Seven iterations from $(2, \frac{3}{4})$ reach $(p, q) = (\frac{5540322}{78125}, \frac{12288}{78125})$, yielding $\epsilon_3 = \frac{28973}{21301913}$ (Suite~6 of \nolinkurl{verify_lifted_ghz_cubes.py}).
+\end{proof}
 
 \section{Reproducibility and Formal Verification}\label{sec:repro}
 
@@ -260,14 +434,14 @@ All artifacts are packaged in the companion repository \nolinkurl{github.com/Aar
 python -I -B verifiers/verify_lifted_ghz_cubes.py --selftest
 \end{verbatim}
 }
-  replays both pure-Shannon $Q_7$ certificates (\nolinkurl{cert_q7_k2_8_3.json} and \nolinkurl{cert_q7_k3_sheared_66_19.json}) directly for arbitrary partial parity sections, confirms zero $2$-torsion rows in the sheared $66/19$ certificate, checks the crossover $38/27$, the $(5/12)n$ saving at $3n/2$, and Grenfell's $\gamma = 24891/729773$, validates top-two-bit disjointness across all $256$ in-window dimensions in $2 \le d \le 512$ and constructive boolean-ring singleton recovery for all in-window $d \le 64$, exhaustively checks all $8$ ($N=1$) and $624$ ($N=2$) nonempty partial parity sections plus exact cube reconstruction for $d \in \{2, 4, 5\}$, verifies $C_d(\{0,1\}) = 2(d+1)$ ($d=1,\dots,6$) and $C_3(\{0,1\}^2) = 64 = M^3$, and rejects $8/8$ injected-falsehood mutants via in-process \texttt{VerificationError} checks.
-  \item \emph{Zero-import Lean~4.37.1 formalization} (\nolinkurl{lean/LiftedGhzCubes.lean}, \nolinkurl{lean/Verify.lean}): running \texttt{lake build LiftedGhzCubes Verify} compiles $18$ exported theorems with $0$ \texttt{sorry}, $0$ \texttt{native\_decide}, and guarded \texttt{\#print axioms} confirming that every exported theorem uses only Lean's standard core axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+  replays all three pure-Shannon $Q_7$ certificates (\nolinkurl{cert_q7_k2_8_3.json}, \nolinkurl{cert_q7_k3_sheared_66_19.json}, and \nolinkurl{cert_q7_k8_sheared_33_4.json}) directly for arbitrary partial parity sections, confirms zero $2$-torsion rows in both sheared certificates ($66/19$ and $33/4$), checks the crossover $38/27$, the $(5/12)n$ saving at $3n/2$, and Grenfell's $\gamma = 24891/729773$, validates top-two-bit disjointness across all $256$ in-window dimensions in $2 \le d \le 512$ and constructive boolean-ring singleton recovery for all in-window $d \le 64$, exhaustively checks all $632$ nonempty partial parity sections ($N = 1, 2$) and all $53{,}900$ ordered $6$-cubes plus grouped bounds through $k = 6$, verifies exact cube reconstruction for $d \in \{2, 4, 5\}$ and non-degenerate generic-carry slice-plus-vertex round trips at $d = 6$ ($N = 6, M = 64$) and $d = 14$ ($N = 7, M = 128$), checks both moment-boosting recurrences and all $64$ scalar $(\Z/4\Z)^3$ dependencies, verifies $C_d(\{0,1\}) = 2(d+1)$ ($d=1,\dots,6$) and $C_3(\{0,1\}^2) = 64 = M^3$, and rejects $12/12$ injected-falsehood mutants via in-process \texttt{VerificationError} checks.
+  \item \emph{Zero-import Lean~4.37.1 formalization} (\nolinkurl{lean/LiftedGhzCubes.lean}, \nolinkurl{lean/Verify.lean}): running \texttt{lake build LiftedGhzCubes Verify} compiles $26$ exported supporting theorems with $0$ \texttt{sorry}, $0$ \texttt{native\_decide}, \texttt{autoImplicit = false}, \texttt{relaxedAutoImplicit = false}, and guarded \texttt{\#print axioms} confirming that every exported theorem uses only Lean's standard core axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
 \end{enumerate}
 \endgroup
 
 \section{AI Contributions}
 
-This note was produced in a multi-model research workflow directed and reviewed by the author: GPT-6.3 Astra identified the partial-section application of~\cite[equation~(23)]{BronderZ426} to~\cite[Corollary~6]{GrenfellAffine26}, the disjoint-mask cube reduction, and the $\{0,1\}^m$ endpoint obstruction; Gemini Carbon High caught the fivefold saving factor $(5/12)n$ at $\log_2 M = 3n/2$, derived the ambient-$n$-free small-$M$ upgrade $E_2(S) \le M^{52/19}$ from the sheared $66/19$ certificate, and proved pigeonhole sharpness of the dimension window; Claude Mythos 5.2 performed independent adversarial audits, brute-force certificate replays, and contributed the $m \le n$ GHZ winning-strategy observation for $S_{m,2n}$; and Gemini Neon orchestrated formalization, built the zero-import Lean~4 supporting proofs and zero-float verifier, and assembled the manuscript. All proofs, Lean builds, and verifier runs were checked by the author.
+This note was produced in a multi-model research workflow directed and reviewed by the author: GPT-6.3 Astra identified the partial-section application of~\cite[equation~(23)]{BronderZ426} to~\cite[Corollary~6]{GrenfellAffine26}, the disjoint-mask cube reduction, the $\{0,1\}^m$ endpoint obstruction, and (in v2) the slice-plus-vertex reduction, the per-set moment-boosting recurrence via $6J \le 11P_3 + 13A_3$, and the certificate-free elementary proof via $4J \le 11h + 2i$ (Theorem~\ref{thm:all-non-endpoint}); Gemini Carbon High caught the fivefold saving factor $(5/12)n$ at $\log_2 M = 3n/2$, derived the ambient-$n$-free small-$M$ upgrade $E_2(S) \le M^{52/19}$ from the sheared $66/19$ certificate, and proved pigeonhole sharpness of the dimension window; Claude Mythos 5.2 performed independent adversarial audits, brute-force zero-Howell certificate replays of all three $Q_7$ certificates, contributed the $m \le n$ GHZ winning-strategy observation for $S_{m,2n}$, and noted the per-set formulation of Proposition~\ref{prop:moment-boost-6j}; and Gemini Neon orchestrated formalization, built the zero-import Lean~4 supporting proofs and zero-float verifier, and assembled the manuscript. All proofs, Lean builds, and verifier runs were checked by the author.
 
 \begin{thebibliography}{9}
 
