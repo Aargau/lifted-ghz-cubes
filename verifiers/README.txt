@@ -31,8 +31,8 @@ Checks performed (using only `fractions.Fraction`, `int`, and `ast`):
     (6J -> eps_3 = 71/11072, C_6 <= M^(44217/11072), eps_4 > 10^-7; elementary 4J ->
     eps_3 = 28973/21301913) and all 64 scalar (Z/4Z)^3 dependencies; exhaustive verification
     of all 632 partial sections and 53,900 ordered 6-cubes (N = 1, 2) plus grouped bound
-    through k = 6; and non-degenerate generic-carry slice-plus-vertex round trips at
-    d = 6 (N = 6, M = 64) and d = 14 (N = 7, M = 128).
+    through k = 6; and genuinely non-degenerate nonlinear-carry slice-plus-vertex round trips at
+    d = 6 (N = 6, M = 64) and d = 14 (N = 14, M = 16,384).
   - Adversarial Mutation Self-Tests (`--selftest`): 12/12 injected-falsehood mutants rejected.
 
 2. Zero-Import Lean 4.37.1 Formalization (`lean/`)

@@ -1,5 +1,8 @@
 module
 
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+
 /-!
 # Lifted Affine GHZ Cubes — Zero-Import Lean 4.37.1 Formalization
 
