@@ -26,14 +26,16 @@ Formalizes the algebraic, combinatorial, and exact-arithmetic backbone of
    - Exact `5n/12` saving at `m = 3n/2` and strict slope domination `1/2 > 24891/729773` over
      Grenfell (`hexagon:2701.00558v1`, Corollary 6).
 
-4. **Boolean-Cube Endpoint Obstruction (`Section 4`):**
+4. **Boolean-Cube Endpoint Characterization (`Section 4`):**
    - Exact characterization of valid 1D affine `d`-cubes inside `{0, 1} ⊆ Z/4Z`:
-     `x0 ∈ {0, 1}` with at most one nonzero step (`1` if `x0 = 0`, `3` if `x0 = 1`), giving
-     exact count `2(d + 1)` and matching `2^(k + 1)` at every endpoint `d = 2^k - 1`.
+     `x0 ∈ {0, 1}` with at most one nonzero step (`1` if `x0 = 0`, `3` if `x0 = 1`),
+     together with the endpoint arithmetic identity `2 * ((2^k - 1) + 1) = 2^(k + 1)`.
 
 Note on verification scope: the two underlying 5-variable pure-Shannon `Q7` entropy identities
 (`8/3` and sheared `66/19`) are certified independently by the zero-float Howell-submodule &
-Pontryagin-meet verifier `verifiers/verify_lifted_ghz_cubes.py`.
+Pontryagin-meet verifier `verifiers/verify_lifted_ghz_cubes.py`. The hand-written definitions
+`maskSum`, `cubeVal`, `isBoolCube1D`, and `isValidSingleStep` are audited against the paper's
+prose definitions in `paper/lifted_ghz_cubes.tex`.
 -/
 
 namespace LiftedGhzCubes

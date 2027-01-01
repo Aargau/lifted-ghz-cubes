@@ -4,6 +4,7 @@ defaultTargets = ["LiftedGhzCubes", "Verify"]
 
 [leanOptions]
 autoImplicit = false
+relaxedAutoImplicit = false
 
 [[lean_lib]]
 name = "LiftedGhzCubes"

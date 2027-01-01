@@ -34,7 +34,7 @@ Verifies five suites plus an 8-mutant adversarial negative-control `--selftest`:
   5. Suite 5 (Exact Boolean-Cube Endpoint Obstruction):
      - Brute-force verification of `C_d({0, 1}) = 2(d + 1)` (`d = 1..6`),
        `C_d({0, 1}^2) = [2(d + 1)]^2` (`d = 1..4`, including `C_3({0, 1}^2) = 64 = M^3`),
-       and exact equality `C_{2^k - 1}({0, 1}^m x {0}^(2n-m)) = M^(k+1)` at every endpoint.
+       and the endpoint arithmetic identity `2 * ((2^k - 1) + 1) = 2^(k + 1)` for `k = 1..10`.
   6. 8-mutant adversarial negative-control `--selftest`.
 """
 
@@ -907,7 +907,8 @@ def main() -> int:
     n_in, n_out = verify_mask_window_and_pigeonhole()
     print(
         f"[Suite 3: Disjoint-Mask Window & Pigeonhole] PASS "
-        f"({n_in} covered dims and {n_out} uncovered dims checked in [2, 512]; boolean-ring recovery verified)"
+        f"({n_in} in-window dims checked and {n_out} uncovered dims counted in [2, 512]; "
+        f"pigeonhole overlap verified at d=3,6,12; boolean-ring recovery verified for in-window d<=64)"
     )
 
     n1, n2, cube_summary = verify_finite_partial_sections()

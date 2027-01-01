@@ -33,7 +33,7 @@
 \begin{document}
 
 \begin{abstract}
-Grenfell recently bounded the number $C_d(S)$ of ordered affine $d$-cubes in the set $S \subseteq (\Z/4\Z)^{2n}$ of $M$ lifted winning question pairs of a classical $n$-round GHZ strategy by $M^{k+1} 2^{-\gamma(\log_2 M - 3n/2)_+}$, where $k = \lceil \log_2(d+1) \rceil$ and $\gamma = 24891/729773 \approx 0.0341$. We show that whenever $2^{k-1} \le d \le 3\cdot 2^{k-2} - 1$ ($k \ge 2$, i.e., $d \in \{2, 4, 5, 8, 9, 10, 11, \dots\}$), the top two binary bit masks are disjoint and form an additive quadruple in $(\Z/4\Z)^{2n}$, reducing $C_d(S)$ directly to the quadratic additive energy $E_2(S)$ of a partial parity section. Retaining the individual capacity rows of two certified pure-Shannon $Q_7$ entropy identities yields $C_d(S) \le M^{k-2}\min(M^{5/2} 2^{n/3}, M^{52/19})$ for every partial parity section $S \subseteq (\Z/4\Z)^{2n}$ of size $M$, with crossover at $\log_2 M = (38/27)n$. At $\log_2 M = (3/2)n$, this improves Grenfell's saving from $0$ to $(5/12)n$ bits and raises the above-threshold slope from $\gamma$ to $1/2$, while remaining nontrivial down to $M=1$. Conversely, we prove pigeonhole sharpness of the disjoint-mask window and show that $\{0,1\}^m \times \{0\}^{2n-m}$ achieves $C_{2^k-1}(S) = M^{k+1}$ at every endpoint $d = 2^k - 1$ ($d = 3, 7, 15, \dots$), isolating GHZ winning-set compatibility as necessary to beat $M^{k+1}$ at $d=3$.
+Grenfell recently bounded the number $C_d(S)$ of ordered affine $d$-cubes in the set $S \subseteq (\Z/4\Z)^{2n}$ of $M$ lifted winning question pairs of a classical $n$-round GHZ strategy by $M^{k+1} 2^{-\gamma(\log_2 M - 3n/2)_+}$, where $k = \lceil \log_2(d+1) \rceil$ and $\gamma = 24891/729773 \approx 0.0341$. We show that whenever $2^{k-1} \le d \le 3\cdot 2^{k-2} - 1$ ($k \ge 2$, i.e., $d \in \{2, 4, 5, 8, 9, 10, 11, \dots\}$), the top two binary bit masks are disjoint and form an additive quadruple in $(\Z/4\Z)^{2n}$, reducing $C_d(S)$ directly to the quadratic additive energy $E_2(S)$ of a partial parity section. Retaining the individual capacity rows of two certified pure-Shannon $Q_7$ entropy identities yields $C_d(S) \le M^{k-2}\min(M^{5/2} 2^{n/3}, M^{52/19})$ for every partial parity section $S \subseteq (\Z/4\Z)^{2n}$ of size $M$, with crossover at $\log_2 M = (38/27)n$. At $\log_2 M = (3/2)n$, this improves Grenfell's saving from $0$ to $(5/12)n$ bits and raises the above-threshold slope from $\gamma$ to $1/2$, while remaining nontrivial for all $M \ge 2$. Conversely, we prove pigeonhole sharpness of the disjoint-mask window and show that $\{0,1\}^m \times \{0\}^{2n-m}$ achieves $C_{2^k-1}(S) = M^{k+1}$ at every endpoint $d = 2^k - 1$ ($d = 3, 7, 15, \dots$), isolating GHZ winning-set compatibility as necessary to beat $M^{k+1}$ at $d=3$ (and showing no saving is possible for $M \le 2^n$ even on genuine winning sets).
 \end{abstract}
 
 \maketitle
@@ -44,7 +44,7 @@ In parallel repetition of the three-player GHZ game~\cite{BKM22}, deterministic 
 \[
   S := \bigl\{(x + 2f(x),\, y + 2g(y)) : (x, y) \in P\bigr\} \subseteq (\Z/4\Z)^{2n},
 \]
-and observes that only injectivity of the modulo-$2$ reduction $\pi_2 : S \to \F_2^{2n}$ matters for reconstructing affine $d$-cubes from $k := \lceil \log_2(d+1) \rceil$ binary bit masks. Combining that reconstruction with his binary additive-energy bound $E(P) \le M^3 2^{-\gamma(\log_2 M - 3n/2)_+}$ (where $\gamma = 24891/729773$ under Liao's inequality~\cite{Liao24}), Grenfell~\cite[Corollary~6]{GrenfellAffine26} obtains
+and observes that only injectivity of the modulo-$2$ reduction $\pi_2 : S \to \F_2^{2n}$ matters for reconstructing affine $d$-cubes from $k := \lceil \log_2(d+1) \rceil$ binary bit masks. Combining that reconstruction with his binary additive-energy bound $E(P) \le M^3 2^{-\gamma(\log_2 M - 3n/2)_+}$ (where $\gamma = 24891/729773$ under Liao's inequality~\cite{Liao24} with Grenfell's parameter $\lambda = 99564/551569$), Grenfell~\cite[Corollary~6]{GrenfellAffine26} obtains
 \begin{equation}\label{eq:grenfell-cor6}
   C_d(S) \le M^{k+1}\, 2^{-\gamma(\log_2 M - 3n/2)_+} \qquad (d \ge 2),
 \end{equation}
@@ -52,8 +52,8 @@ where $C_d(S)$ denotes the number of ordered affine $d$-cubes $(b, v_1, \dots, v
 
 A set $S \subseteq (\Z/4\Z)^N$ on which $\pi_2|_S : S \to (\Z/2\Z)^N$ is injective is a \emph{partial parity section} (a \emph{full parity section} when $|S| = 2^N$). In our companion work~\cite{BronderZ426}, we certified pure-Shannon entropy identities on the seven-pair coupling $Q_7$ over $(\Z/4\Z)^N$ bounding the quadratic and cubic additive energies $E_2(S)$ and $E_3(S)$ of full parity sections by $2^{(8/3)N}$ and $2^{(66/19)N}$. The purpose of this note is to observe that:
 \begin{enumerate}[label=(\roman*),leftmargin=2em]
-  \item retaining the individual capacity terms in those two $Q_7$ certificates immediately yields sharp partial-section bounds on $E_2(S)$ and $E_3(S)$ for \emph{every} cardinality $M = |S| \le 2^N$, without uniformity or density hypotheses on $\pi_2(S)$;
-  \item in the disjoint-mask dimension window $2^{k-1} \le d \le 3\cdot 2^{k-2} - 1$ ($k \ge 2$), the top two binary bit masks form an additive quadruple in the \emph{lifted} group $(\Z/4\Z)^{2n}$ itself, giving $C_d(S) \le M^{k-2} E_2(S)$ and substantially sharpening~\eqref{eq:grenfell-cor6} across all densities $M$; and
+  \item retaining the individual capacity terms in those two $Q_7$ certificates immediately yields explicit partial-section upper bounds on $E_2(S)$ and $E_3(S)$ for \emph{every} cardinality $M = |S| \le 2^N$, without uniformity or density hypotheses on $\pi_2(S)$;
+  \item in the disjoint-mask dimension window $2^{k-1} \le d \le 3\cdot 2^{k-2} - 1$ ($k \ge 2$), the top two binary bit masks form an additive quadruple in the \emph{lifted} group $(\Z/4\Z)^{2n}$ itself, giving $C_d(S) \le M^{k-2} E_2(S)$ and strictly sharpening~\eqref{eq:grenfell-cor6} for all $M \ge 2$; and
   \item this disjoint-mask window is sharp by pigeonhole, while the embedded Boolean cubes $\{0,1\}^m \times \{0\}^{2n-m}$ saturate the trivial ceiling $C_{2^k - 1}(S) = M^{k+1}$ at every endpoint $d = 2^k - 1$ ($d = 3, 7, 15, \dots$).
 \end{enumerate}
 
@@ -97,13 +97,13 @@ with equality $C_2(S) = E_2(S)$ at $d = 2$. Relative to $M^{k+1}$,~\eqref{eq:cub
   \begin{equation}\label{eq:bool-cube-count}
     C_d(S_{m,2n}) = [2(d+1)]^m.
   \end{equation}
-  In particular, at every endpoint $d = 2^k - 1$ ($k \ge 1$, starting at $d = 3$), $C_{2^k - 1}(S_{m,2n}) = (2^{k+1})^m = M^{k+1}$.
+  In particular, at every endpoint $d = 2^k - 1$ ($k \ge 2$, starting at $d = 3$; and also at $d = 1$ for $k = 1$), $C_{2^k - 1}(S_{m,2n}) = (2^{k+1})^m = M^{k+1}$.
 \end{enumerate}
 \end{theorem}
 
 \begin{table}[t]
 \centering
-\caption{Comparison of upper bounds on $\log_2(M^{k+1}/C_d(S))$ (bits saved below $M^{k+1}$) for lifted parity sections $S \subseteq (\Z/4\Z)^{2n}$ of size $M$ in the disjoint-mask window $2^{k-1} \le d \le 3\cdot 2^{k-2} - 1$, versus the endpoint obstruction at $d = 2^k - 1$.}
+\caption{Comparison of lower bounds on $\log_2(M^{k+1}/C_d(S))$ (guaranteed bits saved below $M^{k+1}$) for lifted parity sections $S \subseteq (\Z/4\Z)^{2n}$ of size $M$ in the disjoint-mask window $2^{k-1} \le d \le 3\cdot 2^{k-2} - 1$, versus the endpoint obstruction at $d = 2^k - 1$.}
 \label{tab:regimes}
 \renewcommand{\arraystretch}{1.22}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth} >{\raggedright\arraybackslash}p{0.29\textwidth} >{\raggedright\arraybackslash}p{0.34\textwidth}@{}}
@@ -119,11 +119,11 @@ Endpoint $d = 2^k - 1$ ($d = 3, 7, \dots$) & $\gamma\bigl(\log_2 M - \frac{3}{2}
 \end{table}
 
 \paragraph{Verification split and scope boundaries.}
-Sections~\ref{sec:cubes} and~\ref{sec:sharpness} (Theorems~\ref{thm:lifted-cubes} and~\ref{thm:sharpness-endpoint}, modulo $E_2(S)$) and the algebraic reductions in Section~\ref{sec:energies} are hand-checkable and formalized in zero-import Lean~4.37.1 (\nolinkurl{lean/LiftedGhzCubes.lean}, $18$ exported theorems using only Lean's standard core axioms). The two underlying $5$-variable pure-Shannon $Q_7$ linear-entropy identities~\eqref{eq:q7-k2-cap}--\eqref{eq:q7-k3-cap} in Theorem~\ref{thm:partial-energies} are certified by the bundled pure-stdlib zero-float Howell-submodule and Pontryagin-meet verifier (\nolinkurl{verifiers/verify_lifted_ghz_cubes.py}), not yet formalized end-to-end in Lean~4. Three strict scope boundaries apply:
+All proofs in Sections~\ref{sec:cubes} and~\ref{sec:sharpness} and the algebraic reductions in Section~\ref{sec:energies} are hand-checkable. Zero-import Lean~4.37.1 (\nolinkurl{lean/LiftedGhzCubes.lean}, $18$ exported theorems using only Lean's standard core axioms) formalizes the supporting algebraic, combinatorial, and cleared-denominator integer-arithmetic lemmas---specifically, Lemma~\ref{lem:cube-identities} on $\N$ representatives, top-two-bit disjointness and nonemptiness, Theorem~\ref{thm:sharpness-endpoint}(a) in full, the $1\mathrm{D}$ Boolean-cube step characterization, and the crossover/saving integer inequalities---while the injectivity of $\Phi$, singleton recovery, $C_d(S) \le M^{k-2} E_2(S)$, and the $m$-dimensional product count $[2(d+1)]^m$ are hand proofs supplemented by exact finite checks in \nolinkurl{verifiers/verify_lifted_ghz_cubes.py}. The two underlying $5$-variable pure-Shannon $Q_7$ linear-entropy identities~\eqref{eq:q7-k2-cap}--\eqref{eq:q7-k3-cap} in Theorem~\ref{thm:partial-energies} are certified by the bundled pure-stdlib zero-float Howell-submodule and Pontryagin-meet verifier, not yet formalized end-to-end in Lean~4. Three strict scope boundaries apply:
 \begin{enumerate}[label=(\arabic*),leftmargin=2em]
   \item Theorem~\ref{thm:lifted-cubes} bounds \emph{lifted} affine cubes in $(\Z/4\Z)^{2n}$ and does \emph{not} improve Grenfell's binary quadruple bound~\cite[Theorem~5]{GrenfellAffine26} (perfect affine sources achieve $E(P) = M^3$ in $\F_2^{2n}$) or the unrestricted classical GHZ parallel-repetition exponent.
   \item Theorems~\ref{thm:partial-energies} and~\ref{thm:lifted-cubes} use only parity injectivity and no GHZ winning-set compatibility; hence sharpness on genuine GHZ winning sets is not claimed.
-  \item Theorem~\ref{thm:sharpness-endpoint}(b) rules out any universal saving below $M^{k+1}$ at $d = 2^k - 1$ (starting at $d = 3$) from parity injectivity alone; beating~\eqref{eq:grenfell-cor6} at $d = 3$ requires coupling the $(\Z/4\Z)^{2n}$ lift to the GHZ winning constraint $e(x,y) = 0$.
+  \item Theorem~\ref{thm:sharpness-endpoint}(b) rules out any universal saving below $M^{k+1}$ at $d = 2^k - 1$ (starting at $d = 3$) from parity injectivity alone. Moreover, for $m \le n$, $S_{m,2n}$ is itself a lifted subset of the wins of the deterministic strategy $f = g = 0$, $h(z) = z$ on $P = \{(x, 0) : x \in \{0,1\}^m \times \{0\}^{n-m}\}$ (since $e(x,0) = h(x) + (x \vee 0) = 0$), so beating $M^3$ at $d = 3$ is impossible for $M \le 2^n$ even with the GHZ winning constraint, and above $2^n$ requires coupling the $(\Z/4\Z)^{2n}$ lift to $e(x,y) = 0$.
 \end{enumerate}
 
 \section{Partial Parity-Section Energy Certificates}\label{sec:energies}
@@ -132,7 +132,7 @@ Let $S \subseteq (\Z/4\Z)^N$ be a nonempty partial parity section of size $M = |
 
 \subsection{The \texorpdfstring{$Q_7$}{Q7} coupling on partial supports}
 
-Given any finitely supported random pair $(A, B)$ taking values in $S \times (-S)$, construct the $5$-tuple $(A, B, C, D, T)$ in $((\Z/4\Z)^N)^5$ by the three conditional-copy steps of~\cite[Section~2]{BronderZ426}:
+Given any finitely supported random pair $(A, B)$ taking values in $S \times (-S)$, construct the $5$-tuple $(A, B, C, D, T)$ in $((\Z/4\Z)^N)^5$ by the three conditional-copy steps of~\cite[Section~3.2]{BronderZ426}:
 \begin{align*}
   \textup{(CI1)}\quad & I(B; C \mid A) = 0, && (A, C) \sim (A, B), \\
   \textup{(CI2)}\quad & I(A; D \mid B, C) = 0, && (D, B, C) \sim (A, B, C), \\
@@ -192,7 +192,7 @@ with \emph{zero} $2$-torsion capacity rows. Since both $U$ and $U + V$ take valu
 \end{align*}
 
 \emph{Step 3: Crossover.}
-For $N = 2n$, $\frac{5}{2}\log_2 M + \frac{1}{3} n < \frac{52}{19}\log_2 M$ holds if and only if $\frac{1}{3} n < \bigl(\frac{52}{19} - \frac{5}{2}\bigr)\log_2 M = \frac{9}{38}\log_2 M$, i.e., $\log_2 M > \frac{38}{27} n$; this cleared-denominator equivalence is formalized in Lean~4 (\nolinkurl{crossover_threshold_exact}).
+For $N = 2n$, $\frac{5}{2}\log_2 M + \frac{1}{3} n < \frac{52}{19}\log_2 M$ holds if and only if $\frac{1}{3} n < \bigl(\frac{52}{19} - \frac{5}{2}\bigr)\log_2 M = \frac{9}{38}\log_2 M$, i.e., $\log_2 M > \frac{38}{27} n$; its cleared-denominator integer form is formalized in Lean~4 (\nolinkurl{crossover_threshold_exact}).
 \end{proof}
 
 \section{Disjoint-Mask Reduction for Lifted Affine Cubes}\label{sec:cubes}
@@ -260,14 +260,14 @@ All artifacts are packaged in the companion repository \nolinkurl{github.com/Aar
 python -I -B verifiers/verify_lifted_ghz_cubes.py --selftest
 \end{verbatim}
 }
-  replays both pure-Shannon $Q_7$ certificates (\nolinkurl{cert_q7_k2_8_3.json} and \nolinkurl{cert_q7_k3_sheared_66_19.json}) directly for arbitrary partial parity sections, confirms zero $2$-torsion rows in the sheared $66/19$ certificate, checks the crossover $38/27$, the $(5/12)n$ saving at $3n/2$, and Grenfell's $\gamma = 24891/729773$, validates disjointness and boolean-ring singleton recovery across $2 \le d \le 512$, exhaustively checks all $8$ ($N=1$) and $624$ ($N=2$) nonempty partial parity sections plus exact cube reconstruction for $d \in \{2, 4, 5\}$, verifies $C_d(\{0,1\}) = 2(d+1)$ ($d=1,\dots,6$) and $C_3(\{0,1\}^2) = 64 = M^3$, and rejects $8/8$ injected-falsehood mutants.
+  replays both pure-Shannon $Q_7$ certificates (\nolinkurl{cert_q7_k2_8_3.json} and \nolinkurl{cert_q7_k3_sheared_66_19.json}) directly for arbitrary partial parity sections, confirms zero $2$-torsion rows in the sheared $66/19$ certificate, checks the crossover $38/27$, the $(5/12)n$ saving at $3n/2$, and Grenfell's $\gamma = 24891/729773$, validates top-two-bit disjointness across all $256$ in-window dimensions in $2 \le d \le 512$ and constructive boolean-ring singleton recovery for all in-window $d \le 64$, exhaustively checks all $8$ ($N=1$) and $624$ ($N=2$) nonempty partial parity sections plus exact cube reconstruction for $d \in \{2, 4, 5\}$, verifies $C_d(\{0,1\}) = 2(d+1)$ ($d=1,\dots,6$) and $C_3(\{0,1\}^2) = 64 = M^3$, and rejects $8/8$ injected-falsehood mutants via in-process \texttt{VerificationError} checks.
   \item \emph{Zero-import Lean~4.37.1 formalization} (\nolinkurl{lean/LiftedGhzCubes.lean}, \nolinkurl{lean/Verify.lean}): running \texttt{lake build LiftedGhzCubes Verify} compiles $18$ exported theorems with $0$ \texttt{sorry}, $0$ \texttt{native\_decide}, and guarded \texttt{\#print axioms} confirming that every exported theorem uses only Lean's standard core axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
 \end{enumerate}
 \endgroup
 
 \section{AI Contributions}
 
-This note was produced in a multi-model research workflow directed and reviewed by the author: GPT-6.3 Astra identified the partial-section application of~\cite[equation~(23)]{BronderZ426} to~\cite[Corollary~6]{GrenfellAffine26}, the disjoint-mask cube reduction, and the $\{0,1\}^m$ endpoint obstruction; Gemini Carbon High caught the fivefold saving factor $(5/12)n$ at $\log_2 M = 3n/2$, derived the ambient-$n$-free small-$M$ upgrade $E_2(S) \le M^{52/19}$ from the sheared $66/19$ certificate, and proved pigeonhole sharpness of the dimension window; Claude Mythos 5.2 performed an independent adversarial audit and scope-boundary verification; and Gemini Neon orchestrated formalization, built the zero-import Lean~4 proofs and zero-float verifier, and assembled the manuscript. All proofs, Lean builds, and verifier runs were checked by the author.
+This note was produced in a multi-model research workflow directed and reviewed by the author: GPT-6.3 Astra identified the partial-section application of~\cite[equation~(23)]{BronderZ426} to~\cite[Corollary~6]{GrenfellAffine26}, the disjoint-mask cube reduction, and the $\{0,1\}^m$ endpoint obstruction; Gemini Carbon High caught the fivefold saving factor $(5/12)n$ at $\log_2 M = 3n/2$, derived the ambient-$n$-free small-$M$ upgrade $E_2(S) \le M^{52/19}$ from the sheared $66/19$ certificate, and proved pigeonhole sharpness of the dimension window; Claude Mythos 5.2 performed independent adversarial audits, brute-force certificate replays, and contributed the $m \le n$ GHZ winning-strategy observation for $S_{m,2n}$; and Gemini Neon orchestrated formalization, built the zero-import Lean~4 supporting proofs and zero-float verifier, and assembled the manuscript. All proofs, Lean builds, and verifier runs were checked by the author.
 
 \begin{thebibliography}{9}
 
@@ -278,13 +278,13 @@ arXiv:2211.13741v1, 2022.
 
 \bibitem{BronderZ426}
 J.~Bronder,
-\emph{Sharp pure-Shannon energy bounds and non-Shannon barriers for parity sections in $(\Z/4\Z)^n$},
-Hexagon preprint \texttt{hexagon:2612.12062v1}, 2026 (repository \texttt{github.com/Aargau/z4-parity-section-energies}).
+\emph{Parity-section $L^k$ difference energies on $(\Z/4\Z)^n$: exact Shannon certificates, Babenko--Beckner phase transitions, and parallel GHZ repetition},
+Hexagon preprint \texttt{hexagon:2612.12062v1}, December 31, 2026 (repository \texttt{github.com/Aargau/z4-parity-section-energies}).
 
 \bibitem{GrenfellCubic26}
 M.~Grenfell,
-\emph{Cubic additive energy of parity sections in $(\Z/4\Z)^n$},
-Hexagon preprint \texttt{hexagon:2612.11464v1}, 2026.
+\emph{A cubic energy test for classical GHZ repetition},
+Hexagon preprint \texttt{hexagon:2612.11464v1}, December 29, 2026.
 
 \bibitem{GrenfellAffine26}
 M.~Grenfell,
@@ -292,13 +292,13 @@ M.~Grenfell,
 Hexagon preprint \texttt{hexagon:2701.00558v1}, December 31, 2026.
 
 \bibitem{Liao24}
-W.~Liao,
-\emph{Parallel repetition of the GHZ game: a simpler proof and improved bounds},
-arXiv:2404.09639, 2024.
+J.-J.~Liao,
+\emph{Improved exponent for Marton's conjecture in $\F_2^n$},
+arXiv:2404.09639v1, 2024.
 
 \bibitem{SongYue26}
-X.~Song and Z.~Yue,
-\emph{Improved parallel repetition for the GHZ game},
+Z.~Song and S.~Yue,
+\emph{An improvement to the upper bound and lower bound for Marton's covering conjecture},
 Hexagon preprint \texttt{hexagon:2612.08763v1}, 2026.
 
 \end{thebibliography}
