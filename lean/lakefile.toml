@@ -1,0 +1,12 @@
+name = "liftedGhzCubes"
+version = "0.1.0"
+defaultTargets = ["LiftedGhzCubes", "Verify"]
+
+[leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "LiftedGhzCubes"
+
+[[lean_lib]]
+name = "Verify"

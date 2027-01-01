@@ -1,0 +1,36 @@
+name: Verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lean:
+    name: Zero-import Lean 4.37.1 build and Verify.lean axiom audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build LiftedGhzCubes and Verify
+        working-directory: lean
+        run: |
+          lake build LiftedGhzCubes Verify
+
+  python:
+    name: Pure-stdlib zero-float verifier and negative-control mutation self-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Enforce zero floats via AST and run verifier self-tests
+        run: |
+          python -I -B verifiers/verify_lifted_ghz_cubes.py --selftest
