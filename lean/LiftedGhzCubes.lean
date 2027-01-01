@@ -33,9 +33,8 @@ Formalizes the algebraic, combinatorial, and exact-arithmetic backbone of
 
 Note on verification scope: the two underlying 5-variable pure-Shannon `Q7` entropy identities
 (`8/3` and sheared `66/19`) are certified independently by the zero-float Howell-submodule &
-Pontryagin-meet verifier `verifiers/verify_lifted_ghz_cubes.py`. The hand-written definitions
-`maskSum`, `cubeVal`, `isBoolCube1D`, and `isValidSingleStep` are audited against the paper's
-prose definitions in `paper/lifted_ghz_cubes.tex`.
+Pontryagin-meet verifier `verifiers/verify_lifted_ghz_cubes.py`. The hand-written definitions `maskSum`, `cubeVal`, `isBoolCube1D`, and `isValidSingleStep`
+correspond to the prose definitions in `paper/lifted_ghz_cubes.tex`.
 -/
 
 namespace LiftedGhzCubes
